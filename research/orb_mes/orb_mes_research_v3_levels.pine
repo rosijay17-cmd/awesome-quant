@@ -1,0 +1,80 @@
+//@version=6
+strategy("ORB MES research v3 (levels)", overlay=true, process_orders_on_close=true, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0.62, slippage=1, initial_capital=50000, margin_long=10, margin_short=10)
+
+trigMode  = input.int(0, "Trigger: 0 = OR, 1 = prev-day H/L, 2 = prev 4H H/L, 3 = OR + beyond prev-day H/L, 4 = OR + beyond prev 4H H/L")
+trendMode = input.int(1, "Trend filter: 1 = EMA20 side, 0 = off")
+minW      = input.float(0.15, "Min OR width %")
+maxW      = input.float(0.80, "Max OR width %")
+
+tz = "America/New_York"
+hm = hour(time, tz) * 100 + minute(time, tz)
+d  = dayofmonth(time, tz)
+
+[dClose1, dEma1, pdh, pdl] = request.security(syminfo.tickerid, "D", [close[1], ta.ema(close, 20)[1], high[1], low[1]], lookahead = barmerge.lookahead_on)
+tkEth = ticker.modify(syminfo.tickerid, session.extended)
+[h4, l4] = request.security(tkEth, "240", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+
+var float orH = na
+var float orL = na
+var float widthPct = na
+var bool orReady = false
+var bool traded = false
+
+if d != d[1]
+    orH := na
+    orL := na
+    widthPct := na
+    orReady := false
+    traded := false
+
+if hm >= 930 and hm <= 955
+    orH := na(orH) ? high : math.max(orH, high)
+    orL := na(orL) ? low : math.min(orL, low)
+
+if hm == 955 and not na(orH)
+    orReady := true
+    widthPct := (orH - orL) / close * 100
+
+mid = (orH + orL) / 2
+w   = orH - orL
+inWin   = hm >= 1000 and hm <= 1155
+widthOk = widthPct >= minW and widthPct <= maxW
+longOK  = trendMode == 0 or dClose1 > dEma1
+shortOK = trendMode == 0 or dClose1 < dEma1
+
+hiLvl = trigMode == 1 or trigMode == 3 ? pdh : h4
+loLvl = trigMode == 1 or trigMode == 3 ? pdl : l4
+
+longSig = switch trigMode
+    0 => close > orH
+    1 => close > hiLvl and close[1] <= hiLvl
+    2 => close > hiLvl and close[1] <= hiLvl
+    => close > orH and close > hiLvl
+shortSig = switch trigMode
+    0 => close < orL
+    1 => close < loLvl and close[1] >= loLvl
+    2 => close < loLvl and close[1] >= loLvl
+    => close < orL and close < loLvl
+
+// Stop: OR mid for OR-based triggers (0, 3, 4); for level triggers (1, 2) the same
+// distance as ORB would use (half the OR width), placed from the entry price.
+levelTrig = trigMode == 1 or trigMode == 2
+
+if orReady and inWin and not traded and widthOk and strategy.position_size == 0
+    if longOK and longSig
+        stp  = levelTrig ? close - w / 2 : mid
+        risk = close - stp
+        if risk > 0
+            strategy.entry("L", strategy.long)
+            strategy.exit("Lx", "L", stop = stp, limit = close + 2 * risk)
+            traded := true
+    else if shortOK and shortSig
+        stp  = levelTrig ? close + w / 2 : mid
+        risk = stp - close
+        if risk > 0
+            strategy.entry("S", strategy.short)
+            strategy.exit("Sx", "S", stop = stp, limit = close - 2 * risk)
+            traded := true
+
+if hm == 1545
+    strategy.close_all("time")
