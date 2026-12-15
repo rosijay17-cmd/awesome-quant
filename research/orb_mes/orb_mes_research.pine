@@ -1,0 +1,65 @@
+//@version=6
+strategy("ORB MES research (shadow rules)", overlay=true, process_orders_on_close=true, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0.62, slippage=1, initial_capital=50000)
+
+adxMin    = input.float(0.0, "Prev-day daily ADX min")
+adxMax    = input.float(1000.0, "Prev-day daily ADX max")
+bufFrac   = input.float(0.0, "Breakout buffer (fraction of OR width)")
+useVwap   = input.bool(false, "Require VWAP side")
+trendMode = input.int(1, "Trend filter: 1 = EMA20 side, 0 = off")
+minW      = input.float(0.15, "Min OR width %")
+maxW      = input.float(0.80, "Max OR width %")
+
+tz = "America/New_York"
+hm = hour(time, tz) * 100 + minute(time, tz)
+d  = dayofmonth(time, tz)
+
+adxPrev() =>
+    [p, n, a] = ta.dmi(14, 14)
+    a[1]
+
+[dClose1, dEma1, dAdx1] = request.security(syminfo.tickerid, "D", [close[1], ta.ema(close, 20)[1], adxPrev()], lookahead = barmerge.lookahead_on)
+
+var float orH = na
+var float orL = na
+var float widthPct = na
+var bool orReady = false
+var bool traded = false
+
+if d != d[1]
+    orH := na
+    orL := na
+    widthPct := na
+    orReady := false
+    traded := false
+
+if hm >= 930 and hm <= 955
+    orH := na(orH) ? high : math.max(orH, high)
+    orL := na(orL) ? low : math.min(orL, low)
+
+if hm == 955 and not na(orH)
+    orReady := true
+    widthPct := (orH - orL) / close * 100
+
+vw  = ta.vwap(hlc3)
+mid = (orH + orL) / 2
+w   = orH - orL
+inWin   = hm >= 1000 and hm <= 1155
+widthOk = widthPct >= minW and widthPct <= maxW
+adxOk   = dAdx1 >= adxMin and dAdx1 < adxMax
+longOK  = trendMode == 0 or dClose1 > dEma1
+shortOK = trendMode == 0 or dClose1 < dEma1
+
+if orReady and inWin and not traded and widthOk and adxOk and strategy.position_size == 0
+    if longOK and close > orH + bufFrac * w and (not useVwap or close > vw)
+        risk = close - mid
+        strategy.entry("L", strategy.long)
+        strategy.exit("Lx", "L", stop = mid, limit = close + 2 * risk)
+        traded := true
+    else if shortOK and close < orL - bufFrac * w and (not useVwap or close < vw)
+        risk = mid - close
+        strategy.entry("S", strategy.short)
+        strategy.exit("Sx", "S", stop = mid, limit = close - 2 * risk)
+        traded := true
+
+if hm == 1545
+    strategy.close_all("time")
