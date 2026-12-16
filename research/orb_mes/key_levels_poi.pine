@@ -1,0 +1,211 @@
+//@version=6
+indicator("Key Levels & POI (HALO)", shorttitle = "Levels+POI", overlay = true, max_lines_count = 200, max_labels_count = 200)
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Marks higher-timeframe levels, session levels and unswept swing points (POIs).
+// Levels close together are merged into one zone; the label shows every level in
+// the zone, its price, and an importance rating built from the weights below
+// plus confluence (more levels stacked = more important).
+// Nothing here repaints: higher-timeframe values use completed bars only.
+// ─────────────────────────────────────────────────────────────────────────────
+
+grpL = "Levels"
+showM   = input.bool(true, "Prior month high/low (weight 4)", group = grpL)
+showW   = input.bool(true, "Prior week high/low (weight 4)", group = grpL)
+showD   = input.bool(true, "Prior day high/low/close (weight 3/3/2)", group = grpL)
+showRth = input.bool(true, "Prior RTH high/low (weight 2)", group = grpL)
+showOn  = input.bool(true, "Overnight high/low (weight 2)", group = grpL)
+showOr  = input.bool(true, "Opening range high/low/mid (weight 2/2/1)", group = grpL)
+orMins  = input.int(30, "Opening range minutes", minval = 5, maxval = 120, group = grpL)
+show4h  = input.bool(true, "Prior 4H high/low (weight 1)", group = grpL)
+
+grpP = "Swing POIs"
+showPiv = input.bool(true, "Unswept swing highs/lows (weight 1)", group = grpP)
+pivLen  = input.int(10, "Swing strength (bars each side)", minval = 2, group = grpP)
+pivKeep = input.int(3, "Swings kept per side", minval = 1, maxval = 10, group = grpP)
+
+grpD = "Display"
+tolAtr   = input.float(0.25, "Merge levels within (× ATR14)", minval = 0, step = 0.05, group = grpD)
+rangePct = input.float(3.0, "Only show levels within % of price", minval = 0.1, group = grpD)
+lineBack = input.int(60, "Line starts N bars back", minval = 1, group = grpD)
+lblOff   = input.int(8, "Label offset (bars right)", minval = 0, group = grpD)
+colRes   = input.color(color.new(#e5484d, 0), "Resistance (above price)", group = grpD)
+colSup   = input.color(color.new(#30a46c, 0), "Support (below price)", group = grpD)
+
+tz = "America/New_York"
+
+// ── Higher-timeframe levels (completed bars only) ────────────────────────────
+[mH, mL]      = request.security(syminfo.tickerid, "M",   [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[wH, wL]      = request.security(syminfo.tickerid, "W",   [high[1], low[1]], lookahead = barmerge.lookahead_on)
+[dH, dL, dC]  = request.security(syminfo.tickerid, "D",   [high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
+[h4H, h4L]    = request.security(syminfo.tickerid, "240", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+
+// ── Session levels: prior RTH, overnight, opening range ──────────────────────
+inRth   = not na(time(timeframe.period, "0930-1600", tz))
+rthOpen = inRth and not inRth[1]
+orEnd   = 570 + orMins
+orSess  = "0930-" + str.format("{0,number,00}{1,number,00}", math.floor(orEnd / 60), orEnd % 60)
+inOr    = not na(time(timeframe.period, orSess, tz))
+newDay  = timeframe.change("D")
+
+var float curRthH = na
+var float curRthL = na
+var float prevRthH = na
+var float prevRthL = na
+var float onH = na
+var float onL = na
+var bool onLive = false
+var int onBars = 0
+var float orH = na
+var float orL = na
+
+if newDay
+    onH := high
+    onL := low
+    onLive := not inRth
+    onBars := inRth ? 0 : 1
+else if onLive and not inRth
+    onH := math.max(onH, high)
+    onL := math.min(onL, low)
+    onBars += 1
+
+if rthOpen
+    onLive := false
+    prevRthH := curRthH
+    prevRthL := curRthL
+    curRthH := high
+    curRthL := low
+    orH := high
+    orL := low
+else if inRth
+    curRthH := math.max(curRthH, high)
+    curRthL := math.min(curRthL, low)
+    if inOr
+        orH := math.max(orH, high)
+        orL := math.min(orL, low)
+
+// On an RTH-only chart there is no overnight session
+onValid = onBars > 0 and timeframe.isintraday
+// Last COMPLETED regular session: during RTH it is yesterday's, outside RTH it is today's finished one
+lastRthH = inRth ? prevRthH : curRthH
+lastRthL = inRth ? prevRthL : curRthL
+
+// ── Unswept swing points (POIs) ──────────────────────────────────────────────
+var array<float> swH = array.new<float>()
+var array<float> swL = array.new<float>()
+ph = ta.pivothigh(high, pivLen, pivLen)
+pl = ta.pivotlow(low, pivLen, pivLen)
+if not na(ph)
+    swH.push(ph)
+    if swH.size() > pivKeep
+        swH.shift()
+if not na(pl)
+    swL.push(pl)
+    if swL.size() > pivKeep
+        swL.shift()
+// a swing is "swept" once price trades through it
+if swH.size() > 0
+    for i = swH.size() - 1 to 0
+        if high > swH.get(i)
+            swH.remove(i)
+if swL.size() > 0
+    for i = swL.size() - 1 to 0
+        if low < swL.get(i)
+            swL.remove(i)
+
+// ── Build, merge and draw ────────────────────────────────────────────────────
+type Lvl
+    string name
+    float  price
+    int    weight
+
+var array<line>  lines  = array.new<line>()
+var array<label> labels = array.new<label>()
+
+addLvl(array<Lvl> a, bool on, string n, float p, int w) =>
+    if on and not na(p) and math.abs(p - close) / close * 100 <= rangePct
+        a.push(Lvl.new(n, p, w))
+
+tier(int s) =>
+    s >= 7 ? "★★★★ MAJOR" : s >= 5 ? "★★★ KEY" : s >= 3 ? "★★ NOTABLE" : "★ MINOR"
+
+atr = ta.atr(14)
+
+if barstate.islast
+    for l in lines
+        l.delete()
+    for b in labels
+        b.delete()
+    lines.clear()
+    labels.clear()
+
+    a = array.new<Lvl>()
+    addLvl(a, showM, "PMH", mH, 4)
+    addLvl(a, showM, "PML", mL, 4)
+    addLvl(a, showW, "PWH", wH, 4)
+    addLvl(a, showW, "PWL", wL, 4)
+    addLvl(a, showD, "PDH", dH, 3)
+    addLvl(a, showD, "PDL", dL, 3)
+    addLvl(a, showD, "PDC", dC, 2)
+    addLvl(a, showRth and timeframe.isintraday, "RTH-H", lastRthH, 2)
+    addLvl(a, showRth and timeframe.isintraday, "RTH-L", lastRthL, 2)
+    addLvl(a, showOn and onValid, "ONH", onH, 2)
+    addLvl(a, showOn and onValid, "ONL", onL, 2)
+    orDone = timeframe.isintraday and not na(orH) and inRth and not inOr
+    addLvl(a, showOr and orDone, "ORH", orH, 2)
+    addLvl(a, showOr and orDone, "ORL", orL, 2)
+    addLvl(a, showOr and orDone, "OR-mid", (orH + orL) / 2, 1)
+    addLvl(a, show4h and timeframe.in_seconds() < 14400, "4H-H", h4H, 1)
+    addLvl(a, show4h and timeframe.in_seconds() < 14400, "4H-L", h4L, 1)
+    if showPiv
+        for p in swH
+            addLvl(a, true, "Swing-H", p, 1)
+        for p in swL
+            addLvl(a, true, "Swing-L", p, 1)
+
+    // sort by price (insertion sort)
+    n = a.size()
+    if n > 1
+        for i = 1 to n - 1
+            j = i
+            while j > 0 and a.get(j - 1).price > a.get(j).price
+                tmp = a.get(j - 1)
+                a.set(j - 1, a.get(j))
+                a.set(j, tmp)
+                j -= 1
+
+    tol = tolAtr * atr
+    i = 0
+    while i < n
+        first = a.get(i)
+        names = first.name
+        score = first.weight
+        best  = first
+        cnt   = 1
+        j = i + 1
+        while j < n and a.get(j).price - first.price <= tol
+            lv = a.get(j)
+            if not str.contains(names, lv.name)
+                names += " + " + lv.name
+            score += lv.weight
+            cnt += 1
+            if lv.weight > best.weight
+                best := lv
+            j += 1
+        // confluence bonus: each extra level in the zone adds 1
+        score += cnt - 1
+        px  = best.price
+        col = px >= close ? colRes : colSup
+        w   = score >= 7 ? 3 : score >= 5 ? 2 : 1
+        sty = score >= 3 ? line.style_solid : line.style_dashed
+        lines.push(line.new(bar_index - lineBack, px, bar_index + lblOff, px, color = color.new(col, score >= 5 ? 0 : 35), width = w, style = sty, extend = extend.none))
+        labels.push(label.new(bar_index + lblOff, px, names + "  " + str.tostring(px, format.mintick) + "  " + tier(score), style = label.style_label_left, color = color.new(col, score >= 5 ? 10 : 60), textcolor = color.white, size = score >= 5 ? size.normal : size.small))
+        i := j
+
+// Data window values (also lets scripts read the levels)
+plot(dH, "PDH", display = display.data_window)
+plot(dL, "PDL", display = display.data_window)
+plot(onValid ? onH : na, "ONH", display = display.data_window)
+plot(onValid ? onL : na, "ONL", display = display.data_window)
+plot(wH, "PWH", display = display.data_window)
+plot(wL, "PWL", display = display.data_window)
