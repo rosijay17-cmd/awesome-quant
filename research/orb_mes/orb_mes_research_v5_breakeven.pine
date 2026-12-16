@@ -1,0 +1,119 @@
+//@version=6
+strategy("ORB MES research v5 (breakeven stop)", overlay=true, process_orders_on_close=true, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0.62, slippage=1, initial_capital=50000, margin_long=10, margin_short=10)
+
+baseMode = input.int(0, "Base: 0 = ORB, 3 = ORB + beyond prev-day H/L")
+useRvol  = input.bool(false, "Filter: breakout-bar relative volume")
+rvolMin  = input.float(1.5, "Min relative volume (vs same 5-min slot, last 20 days)")
+useDelta = input.bool(false, "Filter: estimated delta agrees (session and breakout bar)")
+useEr    = input.bool(false, "Filter: efficiency ratio since 9:30")
+erMin    = input.float(0.30, "Min efficiency ratio")
+beR      = input.float(0.0, "Move stop to breakeven once trade reaches this many R (0 = off)")
+
+tz = "America/New_York"
+hm = hour(time, tz) * 100 + minute(time, tz)
+d  = dayofmonth(time, tz)
+
+[dClose1, dEma1, pdh, pdl] = request.security(syminfo.tickerid, "D", [close[1], ta.ema(close, 20)[1], high[1], low[1]], lookahead = barmerge.lookahead_on)
+
+// ---- same-slot relative volume ----
+type Slot
+    array<float> v
+var map<int, Slot> slots = map.new<int, Slot>()
+float avgSlot = na
+if not slots.contains(hm)
+    slots.put(hm, Slot.new(array.new<float>()))
+s = slots.get(hm)
+if s.v.size() >= 10
+    avgSlot := s.v.avg()
+s.v.push(volume)
+if s.v.size() > 20
+    s.v.shift()
+rvol = na(avgSlot) or avgSlot == 0 ? na : volume / avgSlot
+
+// ---- estimated delta (close-location weighted volume) ----
+rng    = high - low
+barDel = rng > 0 ? volume * ((close - low) - (high - close)) / rng : 0.0
+
+var float orH = na
+var float orL = na
+var float widthPct = na
+var bool orReady = false
+var bool traded = false
+var float sOpen = na
+var float path = 0.0
+var float cumDel = 0.0
+var float ePx = na
+var float eRisk = na
+var bool beDone = false
+
+if d != d[1]
+    orH := na
+    orL := na
+    widthPct := na
+    orReady := false
+    traded := false
+    sOpen := na
+    path := 0.0
+    cumDel := 0.0
+
+if hm >= 930
+    if na(sOpen)
+        sOpen := open
+        path += math.abs(close - open)
+    else
+        path += math.abs(close - close[1])
+    cumDel += barDel
+
+er = path > 0 ? math.abs(close - sOpen) / path : 0.0
+
+if hm >= 930 and hm <= 955
+    orH := na(orH) ? high : math.max(orH, high)
+    orL := na(orL) ? low : math.min(orL, low)
+
+if hm == 955 and not na(orH)
+    orReady := true
+    widthPct := (orH - orL) / close * 100
+
+mid = (orH + orL) / 2
+inWin   = hm >= 1000 and hm <= 1155
+widthOk = widthPct >= 0.15 and widthPct <= 0.80
+longOK  = dClose1 > dEma1
+shortOK = dClose1 < dEma1
+
+longSig  = close > orH and (baseMode != 3 or close > pdh)
+shortSig = close < orL and (baseMode != 3 or close < pdl)
+
+rvolOk = not useRvol or (not na(rvol) and rvol >= rvolMin)
+erOk   = not useEr or er >= erMin
+dLong  = not useDelta or (cumDel > 0 and barDel > 0)
+dShort = not useDelta or (cumDel < 0 and barDel < 0)
+
+if orReady and inWin and not traded and widthOk and strategy.position_size == 0
+    if longOK and longSig and rvolOk and erOk and dLong
+        risk = close - mid
+        strategy.entry("L", strategy.long)
+        ePx := close
+        eRisk := risk
+        beDone := false
+        strategy.exit("Lx", "L", stop = mid, limit = close + 2 * risk)
+        traded := true
+    else if shortOK and shortSig and rvolOk and erOk and dShort
+        risk = mid - close
+        strategy.entry("S", strategy.short)
+        ePx := close
+        eRisk := risk
+        beDone := false
+        strategy.exit("Sx", "S", stop = mid, limit = close - 2 * risk)
+        traded := true
+
+// ---- breakeven: checked at bar close, takes effect from the next bar ----
+if beR > 0 and not beDone
+    if strategy.position_size > 0 and high >= ePx + beR * eRisk
+        strategy.exit("Lx", "L", stop = ePx, limit = ePx + 2 * eRisk)
+        beDone := true
+    else if strategy.position_size < 0 and low <= ePx - beR * eRisk
+        strategy.exit("Sx", "S", stop = ePx, limit = ePx - 2 * eRisk)
+        beDone := true
+
+if hm == 1545
+    strategy.close_all("time")
