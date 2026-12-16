@@ -36,6 +36,8 @@ grpT = "Assessment panel"
 showPanel = input.bool(true, "Show assessment panel", group = grpT)
 panelPos  = input.string("Top right", "Panel position", options = ["Top right", "Top left", "Bottom right", "Bottom left"], group = grpT)
 erMin     = input.float(0.30, "Efficiency threshold (trending at or above)", step = 0.05, group = grpT)
+panelSize = input.string("Small", "Panel text size", options = ["Tiny", "Small", "Normal"], group = grpT)
+compact   = input.bool(true, "Compact text (phone friendly)", group = grpT)
 
 tz = "America/New_York"
 
@@ -71,6 +73,9 @@ var string bStat = ""
 var string cStat = ""
 
 if newDay
+    orBreak := ""
+    bStat := ""
+    cStat := ""
     onH := high
     onL := low
     onLive := not inRth
@@ -250,24 +255,33 @@ if orReady and barstate.isconfirmed
 pos = panelPos == "Top left" ? position.top_left : panelPos == "Bottom right" ? position.bottom_right : panelPos == "Bottom left" ? position.bottom_left : position.top_right
 var table tb = table.new(pos, 2, 8, bgcolor = color.new(#131722, 10), border_color = color.new(color.gray, 70), border_width = 1, frame_color = color.new(color.gray, 50), frame_width = 1)
 
+tSize = panelSize == "Tiny" ? size.tiny : panelSize == "Normal" ? size.normal : size.small
+is5m  = timeframe.period == "5"
+
 row(int r, string k, string v, color c) =>
-    table.cell(tb, 0, r, k, text_color = color.new(color.white, 30), text_size = size.small, text_halign = text.align_left)
-    table.cell(tb, 1, r, v, text_color = c, text_size = size.small, text_halign = text.align_left)
+    table.cell(tb, 0, r, k, text_color = color.new(color.white, 30), text_size = tSize, text_halign = text.align_left)
+    table.cell(tb, 1, r, v, text_color = c, text_size = tSize, text_halign = text.align_left)
 
 fmt(float x) => str.tostring(x, format.mintick)
 
 if showPanel and barstate.islast and timeframe.isintraday
-    row(0, "BIAS", (bullish ? "LONGS ONLY" : "SHORTS ONLY") + "  (close " + fmt(dC1) + (bullish ? " > " : " < ") + "EMA20 " + fmt(dEma1) + ")", bullish ? colSup : colRes)
-    trig = bullish ? "close > " + fmt(orReady ? math.max(orH, dH) : dH) + (orReady ? "" : " (PDH; and above OR high)") : "close < " + fmt(orReady ? math.min(orL, dL) : dL) + (orReady ? "" : " (PDL; and below OR low)")
-    row(1, "C trigger", trig + ", efficiency ≥ " + str.tostring(erMin), color.white)
-    erTxt = na(er) ? "— (outside regular session)" : str.tostring(er, "0.00") + (er >= erMin ? "  trending" : "  chop")
+    side = bullish ? "LONGS ONLY" : "SHORTS ONLY"
+    cmp  = bullish ? " > " : " < "
+    row(0, "BIAS", compact ? side + " (" + fmt(dC1) + cmp + "EMA " + fmt(dEma1) + ")" : side + "  (close " + fmt(dC1) + cmp + "EMA20 " + fmt(dEma1) + ")", bullish ? colSup : colRes)
+    lvl  = bullish ? (orReady ? math.max(orH, dH) : dH) : (orReady ? math.min(orL, dL) : dL)
+    trig = (bullish ? "> " : "< ") + fmt(lvl) + (orReady ? "" : (bullish ? " PDH" : " PDL")) + " & ER ≥ " + str.tostring(erMin, "0.00")
+    row(1, "C trigger", compact ? trig : "close " + trig + (orReady ? "" : (bullish ? " (and above OR high)" : " (and below OR low)")), color.white)
+    erTxt = na(er) ? (compact ? "—" : "— (outside regular session)") : str.tostring(er, "0.00") + (er >= erMin ? " trending" : " chop")
     row(2, "Efficiency", erTxt, na(er) ? color.gray : er >= erMin ? colSup : color.orange)
-    orTxt = not inRth ? (hm >= 1600 and hm < 1800 ? "session closed" : "waits for 09:30") : inOr ? "forming " + fmt(orL) + "–" + fmt(orH) : fmt(orL) + "–" + fmt(orH) + "  (" + str.tostring(orWidth, "0.00") + "%" + (widthOk ? ")" : ", outside 0.15–0.80%: ORB skips)") + "  " + (orBreak == "" ? "not broken" : orBreak)
+    closedTxt = hm >= 1600 and hm < 1800 ? "session closed" : (compact ? "from 09:30" : "waits for 09:30")
+    orTxt = not inRth ? closedTxt : inOr ? "forming " + fmt(orL) + "–" + fmt(orH) : fmt(orL) + "–" + fmt(orH) + " (" + str.tostring(orWidth, "0.00") + "%" + (widthOk ? ")" : (compact ? " skip)" : ", outside 0.15–0.80%: ORB skips)")) + " " + (orBreak == "" ? (compact ? "intact" : "not broken") : orBreak)
     row(3, "Opening range", orTxt, color.white)
-    winTxt = hm < 1000 ? "window 10:00–11:55" : hm > 1155 ? "window closed" : "watching"
-    row(4, "B  ORB", bStat == "" ? (inRth ? winTxt : "—") : bStat, bStat == "" ? color.gray : color.yellow)
-    row(5, "C  ORB+PD+ER", cStat == "" ? (inRth ? winTxt : "—") : cStat, cStat == "" ? color.gray : color.yellow)
-    row(6, "", "Paper reference only — not orders", color.new(color.gray, 20))
+    winTxt = not inRth ? "—" : hm < 1000 ? (compact ? "from 10:00" : "window 10:00–11:55") : hm > 1155 ? "window closed" : "watching"
+    bTxt = not is5m ? "use 5m chart" : bStat == "" ? winTxt : bStat
+    cTxt = not is5m ? "use 5m chart" : cStat == "" ? winTxt : cStat
+    row(4, "B ORB", bTxt, is5m and bStat != "" ? color.yellow : color.gray)
+    row(5, "C ORB+PD+ER", cTxt, is5m and cStat != "" ? color.yellow : color.gray)
+    row(6, "", compact ? "Paper only — not orders" : "Paper reference only — not orders", color.new(color.gray, 20))
 
 // Data window values (also lets scripts read the levels)
 plot(dH, "PDH", display = display.data_window)
