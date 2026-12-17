@@ -12,6 +12,8 @@ htfMode  = input.int(0, "HTF filter: 0 off, 1 = 4H close vs 4H EMA20, 2 = weekly
 gapFilt  = input.bool(false, "Skip shorts if 9:30 open > PDH (longs if open < PDL)")
 biasSrc  = input.int(0, "Bias: 0 = daily close vs EMA20, 1 = HTF alignment only (4H EMA + W + D candles)")
 skipLull = input.bool(false, "Skip breakouts on bars that start 10:30-10:59 ET")
+wMin     = input.float(0.15, "Min OR width %")
+wMax     = input.float(0.80, "Max OR width %")
 
 tz = "America/New_York"
 hm = hour(time, tz) * 100 + minute(time, tz)
@@ -87,7 +89,7 @@ if hmEnd == 1000 and not na(orH)
 
 mid = (orH + orL) / 2
 inWin   = hm >= 1000 and hm <= 1155 and not (skipLull and hm >= 1030 and hm < 1100)
-widthOk = widthPct >= 0.15 and widthPct <= 0.80
+widthOk = widthPct >= wMin and widthPct <= wMax
 h4Up   = h4c > h4e
 h4Dn   = h4c < h4e
 candUp = close > wOpen and close > dOpen
