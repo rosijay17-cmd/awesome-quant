@@ -47,6 +47,12 @@ tz = "America/New_York"
 [dH, dL, dC]  = request.security(syminfo.tickerid, "D",   [high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
 [h4H, h4L]    = request.security(syminfo.tickerid, "240", [high[1], low[1]], lookahead = barmerge.lookahead_on)
 [dC1, dEma1]  = request.security(syminfo.tickerid, "D",   [close[1], ta.ema(close, 20)[1]], lookahead = barmerge.lookahead_on)
+// HTF alignment (backtested in orb_mes_results_htf.md): opens of the CURRENT week / day / hour
+// (known at their start) and the last COMPLETED 4H close vs its EMA20
+wOpen         = request.security(syminfo.tickerid, "W",   open, lookahead = barmerge.lookahead_on)
+dOpen         = request.security(syminfo.tickerid, "D",   open, lookahead = barmerge.lookahead_on)
+h1Open        = request.security(syminfo.tickerid, "60",  open, lookahead = barmerge.lookahead_on)
+[h4c, h4e]    = request.security(syminfo.tickerid, "240", [close[1], ta.ema(close, 20)[1]], lookahead = barmerge.lookahead_on)
 
 // ── Session levels: prior RTH, overnight, opening range ──────────────────────
 inRth   = not na(time(timeframe.period, "0930-1600", tz))
@@ -253,7 +259,7 @@ if orReady and barstate.isconfirmed
             cStat := (longC ? "LONG " : "SHORT ") + str.tostring(close, format.mintick) + " @ " + hhmm
 
 pos = panelPos == "Top left" ? position.top_left : panelPos == "Bottom right" ? position.bottom_right : panelPos == "Bottom left" ? position.bottom_left : position.top_right
-var table tb = table.new(pos, 2, 8, bgcolor = color.new(#131722, 10), border_color = color.new(color.gray, 70), border_width = 1, frame_color = color.new(color.gray, 50), frame_width = 1)
+var table tb = table.new(pos, 2, 9, bgcolor = color.new(#131722, 10), border_color = color.new(color.gray, 70), border_width = 1, frame_color = color.new(color.gray, 50), frame_width = 1)
 
 tSize = panelSize == "Tiny" ? size.tiny : panelSize == "Normal" ? size.normal : size.small
 is5m  = timeframe.period == "5"
@@ -263,25 +269,37 @@ row(int r, string k, string v, color c) =>
     table.cell(tb, 1, r, v, text_color = c, text_size = tSize, text_halign = text.align_left)
 
 fmt(float x) => str.tostring(x, format.mintick)
+arw(bool up) => up ? "▲" : "▼"
 
 if showPanel and barstate.islast and timeframe.isintraday
     side = bullish ? "LONGS ONLY" : "SHORTS ONLY"
     cmp  = bullish ? " > " : " < "
     row(0, "BIAS", compact ? side + " (" + fmt(dC1) + cmp + "EMA " + fmt(dEma1) + ")" : side + "  (close " + fmt(dC1) + cmp + "EMA20 " + fmt(dEma1) + ")", bullish ? colSup : colRes)
+    wUp  = close > wOpen
+    dUp  = close > dOpen
+    hUp  = close > h1Open
+    h4Up = h4c > h4e
+    h4Dn = h4c < h4e
+    alUp = h4Up and wUp and dUp
+    alDn = h4Dn and not wUp and not dUp
+    verdict = (bullish and alUp) or (not bullish and alDn) ? "ALIGNED" : alUp or alDn ? (compact ? "AGAINST → B skip" : "AGAINST BIAS → B stands aside") : (compact ? "MIXED → B skip" : "MIXED → B stands aside")
+    vCol = verdict == "ALIGNED" ? (bullish ? colSup : colRes) : color.orange
+    htfTxt = "W" + arw(wUp) + " D" + arw(dUp) + " 4H" + arw(h4Up) + " 1H" + arw(hUp) + "  " + verdict
+    row(1, "HTF", compact ? htfTxt : htfTxt + " (filter for B only; C has its own)", vCol)
     lvl  = bullish ? (orReady ? math.max(orH, dH) : dH) : (orReady ? math.min(orL, dL) : dL)
     trig = (bullish ? "> " : "< ") + fmt(lvl) + (orReady ? "" : (bullish ? " PDH" : " PDL")) + " & ER ≥ " + str.tostring(erMin, "0.00")
-    row(1, "C trigger", compact ? trig : "close " + trig + (orReady ? "" : (bullish ? " (and above OR high)" : " (and below OR low)")), color.white)
+    row(2, "C trigger", compact ? trig : "close " + trig + (orReady ? "" : (bullish ? " (and above OR high)" : " (and below OR low)")), color.white)
     erTxt = na(er) ? (compact ? "—" : "— (outside regular session)") : str.tostring(er, "0.00") + (er >= erMin ? " trending" : " chop")
-    row(2, "Efficiency", erTxt, na(er) ? color.gray : er >= erMin ? colSup : color.orange)
+    row(3, "Efficiency", erTxt, na(er) ? color.gray : er >= erMin ? colSup : color.orange)
     closedTxt = hm >= 1600 and hm < 1800 ? "session closed" : (compact ? "from 09:30" : "waits for 09:30")
     orTxt = not inRth ? closedTxt : inOr ? "forming " + fmt(orL) + "–" + fmt(orH) : fmt(orL) + "–" + fmt(orH) + " (" + str.tostring(orWidth, "0.00") + "%" + (widthOk ? ")" : (compact ? " skip)" : ", outside 0.15–0.80%: ORB skips)")) + " " + (orBreak == "" ? (compact ? "intact" : "not broken") : orBreak)
-    row(3, "Opening range", orTxt, color.white)
+    row(4, "Opening range", orTxt, color.white)
     winTxt = not inRth ? "—" : hm < 1000 ? (compact ? "from 10:00" : "window 10:00–11:55") : hm > 1155 ? "window closed" : "watching"
     bTxt = not is5m ? "use 5m chart" : bStat == "" ? winTxt : bStat
     cTxt = not is5m ? "use 5m chart" : cStat == "" ? winTxt : cStat
-    row(4, "B ORB", bTxt, is5m and bStat != "" ? color.yellow : color.gray)
-    row(5, "C ORB+PD+ER", cTxt, is5m and cStat != "" ? color.yellow : color.gray)
-    row(6, "", compact ? "Paper only — not orders" : "Paper reference only — not orders", color.new(color.gray, 20))
+    row(5, "B ORB", bTxt, is5m and bStat != "" ? color.yellow : color.gray)
+    row(6, "C ORB+PD+ER", cTxt, is5m and cStat != "" ? color.yellow : color.gray)
+    row(7, "", compact ? "Paper only — not orders" : "Paper reference only — not orders", color.new(color.gray, 20))
 
 // Data window values (also lets scripts read the levels)
 plot(dH, "PDH", display = display.data_window)
@@ -290,3 +308,7 @@ plot(onValid ? onH : na, "ONH", display = display.data_window)
 plot(onValid ? onL : na, "ONL", display = display.data_window)
 plot(wH, "PWH", display = display.data_window)
 plot(wL, "PWL", display = display.data_window)
+plot(wOpen, "Week open", display = display.data_window)
+plot(dOpen, "Day open", display = display.data_window)
+plot(h4c, "Last 4H close", display = display.data_window)
+plot(h4e, "4H EMA20", display = display.data_window)
