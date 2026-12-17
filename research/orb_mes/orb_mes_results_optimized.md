@@ -6,6 +6,10 @@ Research only, paper only. These are TradingView Deep Backtests on CME_MINI:MES1
 
 Script: `orb_mes_research_v7_tf.pine`, version 3.0 on TradingView (USER;d179c1f84cb341c9b6fe5aca3d980509). It adds `wMin`/`wMax` inputs for the opening-range width bounds.
 
+**Jay's principle:** "Add it if it helps. Don't fix it unless it's broken."
+- Working strategies (C) are left alone.
+- A change is added only when the evidence shows it helps.
+
 **Adoption rule:** a change is kept only if it improves net profit in *both* years on its own. With only two years of data, this guards against fitting noise.
 
 ## Candidates tested
