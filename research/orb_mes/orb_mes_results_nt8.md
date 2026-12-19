@@ -108,3 +108,25 @@ Net = NT gross minus $1.24 per trade. Raw rows: `macd_anti_nt8_15m.csv`.
 
 Verdict: fails the both-years rule. About $1.90 net per trade at 1.5R — commission and one tick of slippage eat most of the edge.
 Strategy C made ~$2,830 on 99 trades over the same two years. Not added to the shadow plan.
+
+### MACD Anti — 30-minute (Linda's timeframe), target 1.5R, with/without signal-line touch
+
+Net after $1.24/trade. Raw rows: `macd_anti_nt8_30m.csv`.
+
+| Contract | No touch | Touch required |
+|---|---|---|
+| 03-25 | +29 | +106 |
+| 06-25 | +1,066 | −690 |
+| 09-25 | +734 | +266 |
+| 12-25 | −66 | +161 |
+| 03-26 | −586 | +170 |
+| 06-26 | +846 | −395 |
+| 09-26 | −25 | −44 |
+| 12-26 | −819 | −384 |
+| **Year 1** | **+1,763** (84 tr) | −156 (45 tr) |
+| **Year 2** | **−583** (98 tr) | −652 (50 tr) |
+| **Two years** | **+1,181** (182 tr) | **−808** (95 tr) |
+
+Verdict: still fails the both-years rule. The 15-minute version lost in Year 1 and won in Year 2; the 30-minute
+version did the opposite. A real edge should not flip sign with the timeframe — this looks like noise.
+Requiring the signal-line touch made it worse. MACD Anti is shelved for MES intraday.
