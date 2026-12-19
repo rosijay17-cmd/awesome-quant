@@ -130,3 +130,29 @@ Net after $1.24/trade. Raw rows: `macd_anti_nt8_30m.csv`.
 Verdict: still fails the both-years rule. The 15-minute version lost in Year 1 and won in Year 2; the 30-minute
 version did the opposite. A real edge should not flip sign with the timeframe — this looks like noise.
 Requiring the signal-line touch made it worse. MACD Anti is shelved for MES intraday.
+
+## MASTER TREND FINDER (Jay's TradingView strategy) — MNQ 15-minute RTH, NT8 port
+
+Port: `MasterTrendFinderV1.cs` (Donchian 55/20, EMA 200, ADX>=20 with DI direction, 3 ATR trailing stop,
+entries 09:30–15:00 ET, max 8/session, 5-bar cooldown). Net = gross − $1.24/trade. Raw rows: `master_trend_finder_nt8_mnq15.csv`.
+
+| Contract | Hold overnight (as in Pine) | Flatten at close |
+|---|---|---|
+| 03-25 | −2,004 | −1,745 |
+| 06-25 | +1,912 | +1,195 |
+| 09-25 | −516 | −1,102 |
+| 12-25 | +1,699 | +1,799 |
+| 03-26 | −5,592 | −3,847 |
+| 06-26 | +5,120 | +5,206 |
+| 09-26 | −1,863 | −3,268 |
+| 12-26 | +1,371 | +6,454 |
+| **Year 1** | +1,092 (97 tr) | +146 (131 tr) |
+| **Year 2** | −964 (106 tr) | +4,545 (144 tr) |
+| **Two years** | **+128** (203 tr) | **+4,691** (275 tr) |
+
+TradingView cross-check (MNQ1! 15m RTH, 2024-12-12 → 2026-12-16, own engine with bar magnifier): +$2,157 net,
+172 trades, PF 1.07, max drawdown $7,341. Longs +$8,468 (PF 1.84), shorts −$6,311 (PF 0.70).
+
+Verdict: as written it is roughly breakeven on both platforms with very large quarterly swings (−$5.6k to +$5.1k per quarter
+on one MNQ). Flattening at the close improves the total but Year 1 is only +$146 and two quarters carry everything.
+Shorts are the leak on TradingView — long-only is the obvious next test.
