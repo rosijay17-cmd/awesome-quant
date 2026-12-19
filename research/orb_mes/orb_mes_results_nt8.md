@@ -85,3 +85,26 @@ Bootstrap of daily P&L (99 trades over ~502 sessions), 20,000 one-year paths, 1 
 | Year 1 only, repeated | −$495 | $574 | $1,678 | 18.7% | $456 | $975 | 4.3% |
 
 Historical max drawdown $572; losing streak median 5, 95th percentile 9. Net PF 1.83, win rate 46%. Three trades in Nov 2026 contribute $1,375 of the $2,832, so the stressed rows are the planning case.
+
+## MACD Anti (Raschke 3-10-16 SMA), first pass — 15-minute MES, RTH
+
+Strategy: `MacdAntiV1.cs`. Defaults: Lookback 20, prior trend required (40 bars), no signal-line touch required,
+setup expires after 10 bars, stop beyond pullback extreme, max 2 trades/day, entries 9:45–15:00 ET, exit 15:45 ET.
+Net = NT gross minus $1.24 per trade. Raw rows: `macd_anti_nt8_15m.csv`.
+
+| Contract | Net @1.5R | Net @2R |
+|---|---|---|
+| 03-25 | +614 | +78 |
+| 06-25 | +325 | +342 |
+| 09-25 | −1,269 | −1,176 |
+| 12-25 | +179 | +55 |
+| 03-26 | −883 | −1,050 |
+| 06-26 | +599 | +662 |
+| 09-26 | −87 | −411 |
+| 12-26 | +1,219 | +1,167 |
+| **Year 1** | **−151** (181 tr) | **−701** (178 tr) |
+| **Year 2** | **+848** (189 tr) | **+368** (186 tr) |
+| **Two years** | **+697** (370 tr) | **−333** (364 tr) |
+
+Verdict: fails the both-years rule. About $1.90 net per trade at 1.5R — commission and one tick of slippage eat most of the edge.
+Strategy C made ~$2,830 on 99 trades over the same two years. Not added to the shadow plan.
