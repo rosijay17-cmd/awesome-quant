@@ -57,3 +57,31 @@ Takeaways
   B-opt trades ~50% more often in NT because its 4H bars are built from RTH only.
 - Most of the profit comes from two quarters (Mar–Jun 2026 and Sep–Dec 2026); the rest is roughly flat.
 - Max drawdown is not reported here: the summary-only mode used for these 24 runs does not return it.
+
+## Grid search on C (NT8, Dec 2024 – Dec 2026, net of $1.24/trade)
+
+Sweep: ErMin {0.2, 0.3, 0.4} × BE at 1R {off, on} × max OR width {0.8%, 1.0%}; 12 settings × 8 contracts = 96 runs (`orb_mes_nt8_grid_C.csv`).
+
+| ER | BE | WMax | Year 1 | Year 2 | Total | Trades |
+|---|---|---|---|---|---|---|
+| 0.3 | off | 0.8 | 388 | 2,456 | 2,843 | 99 |
+| **0.3** | **on** | **0.8** | **585** | **2,247** | **2,832** | **99** (current) |
+| 0.3 | on | 1.0 | 463 | 2,183 | 2,646 | 104 |
+| 0.3 | off | 1.0 | 144 | 2,392 | 2,536 | 104 |
+| 0.2 | off | 0.8 | −172 | 2,364 | 2,192 | 122 |
+| 0.4 | on | 0.8 | 309 | 1,410 | 1,719 | 73 |
+| 0.2 / 0.4 others | | | | | 1,490–1,976 | |
+
+Verdict: no setting beats the current one in both years. ER 0.3 is the top row for every combination of the other two knobs; 0.2 adds losing trades in Year 1 and 0.4 cuts Year-2 winners. Breakeven off gives the same total ($11 more) but trades a better Year 2 for a worse Year 1, so it does not pass the rule. Current C is kept unchanged.
+
+## Monte Carlo on C (NT8 trades, `mc_nt8_C.py`)
+
+Bootstrap of daily P&L (99 trades over ~502 sessions), 20,000 one-year paths, 1 MES contract.
+
+| Scenario | 5th pct | Median | 95th pct | P(losing year) | Median max DD | 95th pct DD | P(DD ≥ $1,000) |
+|---|---|---|---|---|---|---|---|
+| All 99 trades | −$71 | $1,377 | $2,989 | 5.8% | $472 | $971 | 4.4% |
+| Best 3 trades deleted (Nov 16/19/20 2026) | −$511 | $719 | $1,957 | 16.8% | $505 | $1,076 | 7.0% |
+| Year 1 only, repeated | −$495 | $574 | $1,678 | 18.7% | $456 | $975 | 4.3% |
+
+Historical max drawdown $572; losing streak median 5, 95th percentile 9. Net PF 1.83, win rate 46%. Three trades in Nov 2026 contribute $1,375 of the $2,832, so the stressed rows are the planning case.
