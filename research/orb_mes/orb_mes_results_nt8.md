@@ -16,3 +16,18 @@ How the two compare:
 - All three strategies are profitable on both platforms over this window. The ranking matches (C and B-opt ahead of B).
 
 Order-flow (SuperDOM) confirmation with Tick Replay: the first attempt over 4 months timed out at 10 minutes while downloading historical ticks. Pending.
+
+## Order-flow (SuperDOM) confirmation: B, Tick Replay, Sep 15 – Dec 10 2026
+
+The trade-by-trade delta from Tick Replay tags each trade as buyers lifting the ask or sellers hitting the bid. These are the same numbers as the SuperDOM buy/sell volume columns.
+
+| Variant | Trades | Net (after $1.24/trade) | PF | Max DD |
+|---|---|---|---|---|
+| B, no filter (Tick Replay) | 27 | +$698 | 1.52 | $523 |
+| B + breakout-bar delta agrees | 27 (identical) | +$698 | 1.52 | $523 |
+| B + bar delta ≥ 15% of volume + session cum delta agrees | 2 | +$93 | 1.92 | $104 |
+
+- The basic filter rejected nothing. Every breakout bar already had delta in the trade direction, because a 5m close beyond the opening range is itself a net-aggression bar. The filter only repeats what the breakout already says.
+- The strict filter cut 25 of 27 trades, including the four big November trend-day winners (+$1,341). It removes the edge along with the noise.
+- Verdict (Jay's rule, "add it if it helps"): order-flow confirmation does not help this ORB, so it is not adopted. Book imbalance (live depth) could not be backtested; it is available on Sim only.
+- Tick Replay vs standard bars: on standard bars B made +$503; with Tick Replay, +$698. Three trades differ because of intrabar ordering and fills, which is useful for judging how sensitive fills are.
