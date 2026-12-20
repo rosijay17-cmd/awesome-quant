@@ -156,3 +156,30 @@ TradingView cross-check (MNQ1! 15m RTH, 2024-12-12 → 2026-12-16, own engine wi
 Verdict: as written it is roughly breakeven on both platforms with very large quarterly swings (−$5.6k to +$5.1k per quarter
 on one MNQ). Flattening at the close improves the total but Year 1 is only +$146 and two quarters carry everything.
 Shorts are the leak on TradingView — long-only is the obvious next test.
+
+### Master Trend Finder — full 23-hour session (ETH bars) and long-only tests
+
+Same rules; entries still only 09:30–15:00 ET. On ETH the indicators see overnight bars and stops work around the clock.
+Net after $1.24/trade. Raw rows: `master_trend_finder_nt8_mnq15_eth.csv`, `master_trend_finder_nt8_mnq15_longonly.csv`.
+
+| Contract | ETH, both directions | ETH, long only | RTH long only, hold | RTH long only, flatten |
+|---|---|---|---|---|
+| 03-25 | +2,483 | +701 | −664 | −690 |
+| 06-25 | +498 | −679 | −2,093 | −155 |
+| 09-25 | +403 | +634 | −511 | −934 |
+| 12-25 | +890 | +213 | +731 | +552 |
+| 03-26 | +321 | +988 | +611 | −211 |
+| 06-26 | +3,304 | +1,722 | +4,306 | +2,934 |
+| 09-26 | −1,083 | +344 | +1,168 | +442 |
+| 12-26 | +3,705 | −737 | +1,369 | +1,480 |
+| **Year 1** | **+4,274** (199 tr) | +868 | −2,536 | −1,228 |
+| **Year 2** | **+6,247** (163 tr) | +2,317 | +7,455 | +4,646 |
+| **Two years** | **+10,522** (362 tr) | +3,185 (186 tr) | +4,919 | +3,418 |
+
+TradingView cross-check, full session (MNQ1! 15m, futures default session, 2024-12-12 → 2026-12-16):
+**+$10,604 net, 362 trades, PF 1.21, max drawdown $3,197.** Longs +$4,153, shorts +$6,451. NT8 and TradingView agree almost exactly.
+
+Verdict: the full-session version passes the both-years rule, with 7 of 8 quarters positive (worst −$1,083).
+RTH long-only fails Year 1. On full-session bars the shorts become profitable — the overnight data is what fixes them.
+Caveats: PF 1.21 is modest, average trade ~$29, and max drawdown ~$3.2k on one MNQ (versus $572 for strategy C).
+Four variants were tried, so expect some selection optimism; a Monte Carlo and a SHADOW forward test come next.
