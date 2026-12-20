@@ -272,3 +272,32 @@ In V2 the overnight and weekend holds were mostly late-day shorts that carried i
 Windows losing in both years: 10:00-10:29, 11:30-12:59 (lunch), 13:30-13:59; together 139 trades, -$6,909.
 Removing them on paper is not a valid estimate (blocking an entry changes later trades through the cooldown and
 flat-state rules) and the lunch slots hold only 15-16 trades each; a backtest with entry blackouts is needed.
+
+## Master Trend Finder V4 - entry blackouts (MNQ 15m ETH, MaxBars 12)
+
+V4 = V2 (12-bar time exit) plus an entry-time filter: no new entries whose fill time falls inside the blackout
+windows (ET). Open positions are not touched. Net = gross - $1.24/trade. Isolated NT8 Backtest account only.
+
+| Set | Blackout windows (ET) | Y1 net | Y2 net | Total | Trades | Losing quarters |
+|---|---|---|---|---|---|---|
+| 0 | none (= V2 12-bar) | +4,505 | +6,178 | +10,684 | 415 | 2 |
+| 1 | 10:00-10:30, 11:30-13:00 | +8,672 | +8,112 | +16,784 | 331 | 1 |
+| **2** | **10:00-10:30, 11:30-13:00, 13:30-14:00** | **+9,185** | **+8,237** | **+17,422** | **313** | **1** |
+| 3 | 10:00-10:30 only | +8,573 | +7,563 | +16,137 | 366 | 1 |
+| 4 | 11:30-13:00 only | +4,751 | +6,821 | +11,572 | 382 | 1 |
+| 5 | 10:00-10:15, 11:30-13:00 | +6,857 | +7,015 | +13,872 | 352 | 1 |
+| 6 | 10:00-10:45, 11:30-13:00 | +7,307 | +8,881 | +16,188 | 303 | 1 |
+| 7 | 10:00-10:30, 12:00-13:00 | +8,317 | +8,318 | +16,635 | 345 | 2 |
+
+Every set beats set 0 in both years; neighbours of set 1/2 (sets 5, 6, 7) stay in the same range, so the
+gain is not a knife-edge. Most of the lift comes from the 10:00-10:30 block (set 3 alone: +5,450 over baseline);
+the lunch block alone adds little (set 4) but helps on top of it.
+
+Set 2 standalone (313 trades): net +17,422, max DD $1,742 (Y1 $1,742 / Y2 $1,674), win 52.7%, PF 1.62,
+avg win $276 / avg loss -$190, max losing streak 4, median hold 3 h. 71 trades (23%) held past 3.3 h
+(overnight / weekend). Per quarter: +1,508 / +5,351 / +796 / +1,529 / +99 / +4,118 / -214 / +4,234.
+Monte Carlo (10,000 resamples): DD p50 $2,643, p95 $4,699, p99 $5,887; two-year total p5 +7,207; P(loss) 0.2%.
+(V2 12-bar for comparison: DD $2,338, MC p95 $8,422, P(loss) 6.4%.)
+
+Caveat: the windows were chosen from these same two years (in-sample). The improvement is partly fitted;
+forward SHADOW results are the real test.
