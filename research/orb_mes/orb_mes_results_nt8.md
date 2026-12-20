@@ -301,3 +301,24 @@ Monte Carlo (10,000 resamples): DD p50 $2,643, p95 $4,699, p99 $5,887; two-year 
 
 Caveat: the windows were chosen from these same two years (in-sample). The improvement is partly fitted;
 forward SHADOW results are the real test.
+
+## Master Trend Finder V4 blackouts on MES (same settings, MES 15m ETH, MaxBars 12)
+
+Same 8 presets, same contract windows; net = gross - $1.24/trade. Isolated NT8 Backtest account only.
+
+| Set | Blackout windows (ET) | Y1 net | Y2 net | Total | Trades | Losing quarters |
+|---|---|---|---|---|---|---|
+| 0 | none | +696 | +2,698 | +3,394 | 418 | 2 |
+| 1 | 10:00-10:30, 11:30-13:00 | +1,742 | +1,255 | +2,997 | 321 | 2 |
+| 2 | 10:00-10:30, 11:30-13:00, 13:30-14:00 | +1,329 | +1,634 | +2,963 | 300 | 2 |
+| 3 | 10:00-10:30 only | +2,229 | +2,244 | +4,474 | 370 | 2 |
+| 4 | 11:30-13:00 only | -232 | +1,629 | +1,398 | 378 | 3 |
+| 5 | 10:00-10:15, 11:30-13:00 | +544 | +1,327 | +1,871 | 345 | 3 |
+| 6 | 10:00-10:45, 11:30-13:00 | +1,147 | +1,588 | +2,734 | 299 | 2 |
+| 7 | 10:00-10:30, 12:00-13:00 | +2,144 | +2,034 | +4,178 | 340 | 2 |
+
+No preset beats "none" in both years, so the both-years rule rejects every blackout on MES. Set 2 (the MNQ
+choice) helps Y1 but costs Y2 and loses $431 overall. Only the 10:00-10:30 block shows a consistent sign
+(it lifts Y1 by about $1.5k; Y2 is roughly flat to -$450, almost all from the strong 12-26 quarter). The lunch
+block hurts on MES. The underlying strategy is also much weaker on MES (+$3.4k over two years vs +$10.7k on MNQ).
+Conclusion: the blackout edge is MNQ-specific; do not apply it to MES.
