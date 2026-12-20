@@ -227,3 +227,27 @@ Trade list: `master_trend_finder_nt8_mnq15_mb12_trades.csv` (415 trades, net of 
 Caveat: the bar counter only advances while the market is open, so 58 trades (14%) entered late in the day or on Friday
 ran over the 17:00 ET daily halt or the weekend (longest 55.8 h). Those 58 trades made +$5,844, more than half the profit.
 A true "three hours on the clock" cap needs an extra rule (for example flat by 16:55 ET, or no entries after 14:00 ET).
+
+## Master Trend Finder V3: 12-bar cap plus flat by 16:55 ET
+
+V3 adds `FlatHm`: on the last 15-minute bar whose market exit fills before FlatHm ET (the bar closing 16:45, filled at
+the 16:45 open; NT stamps the fill with the bar's 17:00 label) any open position is closed. Run with MaxBars 12, FlatHm 1655.
+Trade list: `master_trend_finder_v3_flat1655_trades.csv`.
+
+| Metric | V3 (12 bars + flat 16:55) | V2 (12 bars) | No cap |
+|---|---|---|---|
+| Net, two years | +$9,126 | +$10,684 | +$10,522 |
+| Year 1 / Year 2 | +$1,982 / +$7,144 | +$4,505 / +$6,178 | +$4,274 / +$6,247 |
+| Max drawdown | $4,927 (Year 1) | $2,338 | ~$3,197 (TradingView) |
+| Win rate / PF | 50.1% / 1.22 | 50.4% / 1.25 | ~40% / 1.21 |
+| Hold average / median | 2.7 h / 3.0 h | 4.0 h / 3.0 h | ~7.5 h |
+| Monte Carlo drawdown median / 95th | $4,544 / $8,681 | $4,438 / $8,422 | |
+| Monte Carlo chance of a two-year loss | 8.8% | 6.4% | |
+
+Per contract (net): -331, +981, -145, +1,477 | +1,875, +2,826, -1,822, +4,265.
+68 trades were closed by the 16:55 rule (net +$4,415 at that point). Four trades still crossed a close: holiday
+early-close sessions (e.g. 24 Dec), which the fixed 16:55 time does not cover.
+
+Verdict: fails the both-years rule (Year 1 drops from +$4,505 to +$1,982 and drawdown doubles; Year 2 improves).
+In V2 the overnight and weekend holds were mostly late-day shorts that carried into gap-downs; the single
+4 Apr 2025 weekend short made +$1,789 of the $5,844 those holds earned.
