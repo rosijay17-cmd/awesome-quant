@@ -251,3 +251,24 @@ early-close sessions (e.g. 24 Dec), which the fixed 16:55 time does not cover.
 Verdict: fails the both-years rule (Year 1 drops from +$4,505 to +$1,982 and drawdown doubles; Year 2 improves).
 In V2 the overnight and weekend holds were mostly late-day shorts that carried into gap-downs; the single
 4 Apr 2025 weekend short made +$1,789 of the $5,844 those holds earned.
+
+### MaxBars = 12: P&L by entry time (ET, fill time = NT stamp - 15 min)
+
+| Entry window | Trades | Win % | Year 1 | Year 2 | Total |
+|---|---|---|---|---|---|
+| 09:30-09:59 | 96 | 48% | -546 | +4,647 | +4,101 |
+| **10:00-10:29** | 65 | 40% | **-2,405** | **-1,251** | **-3,656** |
+| 10:30-10:59 | 52 | 54% | -153 | +2,718 | +2,566 |
+| 11:00-11:29 | 42 | 67% | +1,777 | +366 | +2,142 |
+| **11:30-11:59** | 16 | 38% | **-718** | **-112** | -830 |
+| **12:00-12:29** | 15 | 53% | **-733** | **-630** | -1,363 |
+| **12:30-12:59** | 16 | 44% | **-209** | **-256** | -465 |
+| 13:00-13:29 | 24 | 62% | +3,954 | +995 | +4,950 |
+| **13:30-13:59** | 27 | 59% | **-228** | **-367** | -595 |
+| 14:00-14:29 | 33 | 52% | +767 | +333 | +1,100 |
+| 14:30-14:59 | 22 | 41% | +2,976 | -469 | +2,507 |
+| 15:00 | 7 | 43% | +23 | +204 | +227 |
+
+Windows losing in both years: 10:00-10:29, 11:30-12:59 (lunch), 13:30-13:59; together 139 trades, -$6,909.
+Removing them on paper is not a valid estimate (blocking an entry changes later trades through the cooldown and
+flat-state rules) and the lunch slots hold only 15-16 trades each; a backtest with entry blackouts is needed.
