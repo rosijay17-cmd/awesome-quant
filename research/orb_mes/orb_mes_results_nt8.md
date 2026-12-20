@@ -207,3 +207,23 @@ Reading:
   the baseline in both years (12 wins Year 1 and trails slightly in Year 2; 16-24 win Year 2 and trail in Year 1), so under
   the both-years rule none counts as an improvement. A cap of 12 bars or more does, however, cost close to nothing.
 - Drawdown is not reported by the sweep; a standalone run is needed before any setting is adopted.
+
+### MaxBars = 12 standalone run and Monte Carlo
+
+Trade list: `master_trend_finder_nt8_mnq15_mb12_trades.csv` (415 trades, net of $1.24 each).
+
+| Metric | Value |
+|---|---|
+| Net, two years | +$10,684 (Year 1 +$4,505, Year 2 +$6,178) |
+| Max drawdown (actual sequence) | $2,338 (Year 1 $2,198, Year 2 $2,338) |
+| Win rate / avg win / avg loss / PF | 50.4% / $252 / -$204 / 1.25 |
+| Longs / shorts | +$5,066 / +$5,618 |
+| Hold time | average 4.0 h, median 3.0 h |
+| Exits | 291 time exits, 124 stop losses |
+| Longest losing streak | 7 |
+| Monte Carlo (10,000 resamples) drawdown | median $4,438, 95th pct $8,422, 99th pct $11,059 |
+| Monte Carlo two-year total | 5th pct -$699, median +$10,405, chance of a loss 6.4% |
+
+Caveat: the bar counter only advances while the market is open, so 58 trades (14%) entered late in the day or on Friday
+ran over the 17:00 ET daily halt or the weekend (longest 55.8 h). Those 58 trades made +$5,844, more than half the profit.
+A true "three hours on the clock" cap needs an extra rule (for example flat by 16:55 ET, or no entries after 14:00 ET).
