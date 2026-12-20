@@ -183,3 +183,27 @@ Verdict: the full-session version passes the both-years rule, with 7 of 8 quarte
 RTH long-only fails Year 1. On full-session bars the shorts become profitable — the overnight data is what fixes them.
 Caveats: PF 1.21 is modest, average trade ~$29, and max drawdown ~$3.2k on one MNQ (versus $572 for strategy C).
 Four variants were tried, so expect some selection optimism; a Monte Carlo and a SHADOW forward test come next.
+
+## Master Trend Finder V2: maximum time in trade (MaxBars)
+
+Asked for: cap the hold time (baseline averages ~30 bars, about 7.5 hours). V2 adds `MaxBars`:
+exit at market once a trade has been open that many 15-minute bars. Everything else is unchanged
+(full ETH session bars, entries 9:30-15:00 ET, both directions, 1-tick slippage, $1.24/trade commission subtracted).
+Per-contract data: `master_trend_finder_nt8_mnq15_maxbars.csv`.
+
+| MaxBars | Max hold | Year 1 net | Year 2 net | Two years | Trades | Quarters positive |
+|---|---|---|---|---|---|---|
+| off (baseline) | none | +4,274 | +6,247 | +10,522 | 362 | 7/8 |
+| 4 | 1 h | +222 | +4,881 | +5,102 | 515 | 5/8 |
+| 8 | 2 h | -173 | +7,130 | +6,958 | 455 | 5/8 |
+| 12 | 3 h | +4,505 | +6,178 | +10,684 | 415 | 6/8 |
+| 16 | 4 h | +2,600 | +7,408 | +10,008 | 394 | 6/8 |
+| 20 | 5 h | +2,295 | +8,046 | +10,341 | 369 | 5/8 |
+| 24 | 6 h | +3,344 | +9,226 | +12,570 | 367 | 6/8 |
+
+Reading:
+- 4 bars (1 hour) roughly halves the profit and Year 1 is close to zero; 8 bars loses money in Year 1. Both are rejected.
+- From 12 to 24 bars the result sits on a flat plateau at about the baseline's profit. None of these settings beats
+  the baseline in both years (12 wins Year 1 and trails slightly in Year 2; 16-24 win Year 2 and trail in Year 1), so under
+  the both-years rule none counts as an improvement. A cap of 12 bars or more does, however, cost close to nothing.
+- Drawdown is not reported by the sweep; a standalone run is needed before any setting is adopted.
