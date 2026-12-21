@@ -82,3 +82,8 @@ Same change rule: any edit = new class name (OrbMesLiveV2) and a new trade count
 - Deployed 2026-12-21 13:36 UTC (08:36 ET): deployment dep_50bddfe60dae, NT strategy id 389908838,
   LDE05096807890010 / MES 03-27 / 5 min, Realtime, daily bars loaded = 298.
 - Trade logic, parameters and size are unchanged from research C. The live trade count starts at 0 with V3.
+- 09:25 ET redeploy (Jay approved): the first V3 copy (dep_50bddfe60dae) stayed "Realtime" but its 5-min bar
+  counter froze at 1002 while NT8's chart kept printing bars. Stopped it (flat, no orders) and redeployed the
+  same class/settings as dep_d323d9764d76 (NT id 389908839). Verified at 09:30 ET: counters advanced
+  [1011, 298] -> [1013, 299]. Same version, so the live trade count is unaffected (still 0).
+  The 9:14/10:01 checks now also alert on a frozen counter.
