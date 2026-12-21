@@ -22,7 +22,7 @@ bounce to stall under the ceiling (the zone), and only act once it has clearly s
    `Z50 = L + 0.5*(H-L)`, `Z618 = L + 0.618*(H-L)`.
 3. **Confluence (at least one, ideally two) inside or just above the zone:**
    - a broken pre-open level (overnight range low that became resistance);
-   - the falling 15-minute SMA (period: *to be confirmed with Jay's chart setting*);
+   - the falling 15-minute **SMA(14)** (matched to Jay's NT chart: 28,143.98 and 28,145.20 reproduced within 0.02);
    - a round number (e.g. 28,200).
 4. **Trigger (5-minute bars).** Price reaches at least the 38.2% level, makes a high, then
    the first bar that makes a **lower high and closes red** is the signal bar.
@@ -60,7 +60,7 @@ lower-high bar rather than a resting limit order at the POI (a limit would have 
 1. **Manual log** — every ODR trade Jay takes goes in `odr_manual_log.csv` (date, side,
    drive H/L, retrace %, confluence, signal bar, entry, stop, target, exit, R result).
    Kept separate from the strategy logs; manual trades are never counted as strategy trades.
-2. **Backtest (proposed, needs Jay's OK)** — code the rules above as a *new*, backtest-only
+2. **Backtest (approved by Jay 2026-12-21: "Let's code it")** — `OdrV1.cs` in this folder codes the rules above as a *new*, backtest-only
    NinjaScript file (my own file, nothing existing is modified) and run it only on NT8's
    isolated Backtest account, MNQ and MES, both years. Accept only if positive in both years
    and stable when the thresholds (drive size, zone, R/R minimum) move a little.
