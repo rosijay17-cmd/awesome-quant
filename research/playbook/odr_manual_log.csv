@@ -1,0 +1,2 @@
+date,instrument,side,drive_high,drive_low,retrace_high,retrace_pct,confluence,signal_bar_et,entry,stop,target,exit,r_result,notes
+2026-12-21,MNQ 03-27,short,28333.0,27970.5,28159.5,52%,50% level + falling 15m SMA + old pre-open support 28187-28213 above,11:05,28122.25,28197.25,27972.25,,,example #1; manual trade by Jay (1 MNQ); still open at 11:18 ET (+$148)
