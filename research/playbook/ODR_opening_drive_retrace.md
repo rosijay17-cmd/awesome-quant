@@ -1,6 +1,6 @@
 # Playbook setup: ODR — Opening-Drive Retrace Rejection
 
-Status: **DRAFT, manual only** (created 2026-12-21 at Jay's request after his MNQ short).
+Status: **PARKED 2026-12-21** (Jay: "Stay focused on ORB for now"). One-year backtest did not support the short thesis (see ODR_backtest_2026.md); long-mirror 2025 test not run. Draft created 2026-12-21 after Jay's MNQ short.
 Not a strategy. Nothing automated trades this. Trade count starts at 1 (the example below).
 Before it can become a coded strategy it must pass the validation plan at the bottom.
 
