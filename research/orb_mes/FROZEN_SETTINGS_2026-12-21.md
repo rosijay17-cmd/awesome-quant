@@ -1,0 +1,46 @@
+# Frozen forward-test settings (SHADOW) - effective 2026-12-21
+
+Agreed with Jay on 2026-12-20. These settings are LOCKED for the forward test. No parameter, filter,
+window or rule changes until the checkpoints below. Paper (SHADOW) only: no orders, no strategy attached
+to any account (Sim101, APEX, Lucid or other).
+
+Change rule: if anything has to change, it becomes a NEW version with a new name, its trade count restarts
+at 0, and the old version keeps running unchanged until Jay decides. Bug fixes in the tracking (logging,
+data, timing) are allowed and must be noted in the log; they are not rule changes.
+
+## Trend policy - Master Trend Finder V4 (MNQ)
+
+| Item | Frozen value |
+|---|---|
+| Log name | MTF_V4_BO2_SHADOW |
+| Code | research/orb_mes/MasterTrendFinderV4.cs (commit 3729d5e) |
+| Source SHA-256 (repo copy) | 63618fb1423c4ea9b966e9e34939028e6f5a434164461810fd12085aa169c56d |
+| Source SHA-256 (NT8 copy, same file + UTF-8 BOM) | ff3ce1fc3ee1bbfd11f0eeb1c24d6780dd8e85ff7edba74f438a2d94a29aa3c8 |
+| Instrument / bars | MNQ front month (03-27 until NT8 rollover ~2027-03-11), 15-minute, CME US Index Futures ETH |
+| Parameters passed | MaxBars 12, BlackoutSet 2, TradeFromYmd 20261221, TradeToYmd 0 |
+| Strategy defaults (not overridden) | EntryLength 55, ExitLength 20, EmaLength 200, RequireFresh 1, UseAdx 1, DiLength 14, AdxSmoothing 14, AdxMin 20, AtrLength 14, AtrMult 3.0, StartHm 930, EndHm 1500, MaxTradesPerSession 8, UseCooldown 1, CooldownBars 5, Direction 0 (both), ExitOnClose 0, FlatHm 0 |
+| Blackouts (no new entries, fill time ET) | 10:00-10:30, 11:30-13:00, 13:30-14:00 |
+| Fill model / costs | Standard fill, 1 tick slippage, $1.24 commission per trade |
+| Run | Daily 17:23 ET, NT8 isolated Backtest account only |
+| Backtest expectation (in-sample) | ~0.6 trades/day, +$56/trade, win 53%, PF 1.6, max DD $1,742, MC DD p95 $4,699 |
+| Warning level | paper drawdown > $2,600 (1.5x backtest worst) |
+| Checkpoint | 30 trades (~early March 2027) |
+
+## ORB policies (MES) - unchanged, frozen as already defined
+
+| Log name | Rules (as in the 10:01 ET task) | Research file |
+|---|---|---|
+| ORB_SHADOW (B) | Daily close vs EMA20 side filter; OR 09:30-09:55; width 0.15-0.80%; first 5m close beyond OR 10:00-11:55; stop OR mid; target 2R; exit 15:45 | orb_mes_results_optimized.md |
+| ORB_HTF_BE_SHADOW (B-opt) | B + 4H close vs 4H EMA20, close vs week open and day open; breakeven after a bar closes at 1R | orb_mes_results_optimized.md |
+| ORB_PD_ER_BE_SHADOW (C) | B + close beyond PDH/PDL + efficiency ratio >= 0.30; breakeven at 1R | orb_mes_results_breakeven.md |
+| PLAN_CALL_SHADOW | Pre-open call locked before 10:00 ET; only chooses which (or none) of B/B-opt/C | - |
+| V92_SHADOW (MNQ) | V9.2 opening short, unchanged | - |
+
+Checkpoints: mechanics review end of January 2027; first performance read mid-March 2027 (B vs B-opt, MTF);
+full verdict summer 2027 (C, B-opt). Judge a strategy only after >= 30 trades.
+
+## Rejected / not in the test
+
+- MTF blackout filter on MES: rejected (no preset beat "none" in both years).
+- MTF V3 flat-by-16:55: rejected (fails both-years rule).
+- MACD Anti: shelved.
