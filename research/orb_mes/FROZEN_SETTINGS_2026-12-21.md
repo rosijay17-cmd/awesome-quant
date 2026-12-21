@@ -44,3 +44,26 @@ full verdict summer 2027 (C, B-opt). Judge a strategy only after >= 30 trades.
 - MTF blackout filter on MES: rejected (no preset beat "none" in both years).
 - MTF V3 flat-by-16:55: rejected (fails both-years rule).
 - MACD Anti: shelved.
+
+## ORB_C_LIVE - automated demo trading (added 2026-12-21)
+
+Authorized by Jay for account **LDE05096807890010 only** (Lucid 50K demo, ~$2,000 trailing limit).
+Every other account remains hands-off.
+
+| Item | Value |
+|---|---|
+| Strategy class | OrbMesLiveV1 (NinjaTrader 8, runs on Jay's desktop) |
+| Logic | Identical to research policy C (OrbMesDomV2 ModeBase 3, ER >= 0.30, BE at 1R, width 0.15-0.80%) |
+| Size | 1 MES contract, fixed |
+| Bars | 5 minute, "CME US Index Futures RTH" |
+| Account lock | AllowedAccount = LDE05096807890010 (also runs on "Backtest" for checks) |
+| Guards | MaxDailyLossUsd 300; MaxDrawdownUsd 1000 (from live-trade peak) -> no new entries |
+| Start | StartBehavior WaitUntilFlat; RealtimeErrorHandling StopCancelCloseIgnoreRejects |
+| Repo sha256 | 4bdf00144aab473d898059cf7cac8c689dd6cecc73f0c19625d9fe6e6f140e34 |
+| NT8 copy sha256 | 7ea9f4133a51afea948f32db2940ef13537106581f5a30b87c21a94d4a163dc4 |
+
+Validation (isolated Backtest account, Standard fill, 1 tick slippage): all 8 MES contracts
+03-25..12-26 match the research C reference exactly, trade for trade count and gross
+(orb_c_live_v1_validation.csv). 99 trades, gross +$2,955, net +$2,832 after $1.24/trade, max DD $572.
+
+Same change rule: any edit = new class name (OrbMesLiveV2) and a new trade count.
