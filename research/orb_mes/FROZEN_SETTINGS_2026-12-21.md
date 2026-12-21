@@ -67,3 +67,18 @@ Validation (isolated Backtest account, Standard fill, 1 tick slippage): all 8 ME
 (orb_c_live_v1_validation.csv). 99 trades, gross +$2,955, net +$2,832 after $1.24/trade, max DD $572.
 
 Same change rule: any edit = new class name (OrbMesLiveV2) and a new trade count.
+
+### ORB_C_LIVE version history (2026-12-21) - current live version: OrbMesLiveV3
+
+| Version | Status | Change vs previous | Repo sha256 |
+|---|---|---|---|
+| OrbMesLiveV1 | retired | - | 4bdf0014...140e34 |
+| OrbMesLiveV2 | retired | Daily EMA series pinned to "CME US Index Futures RTH" (account-mode deploy forces ETH on the primary series); MaxDrawdownUsd 1000 -> 450 (keeps a wide buffer inside Lucid's ~$2,000 trailing limit) | 46fdef01...cb3f4d |
+| **OrbMesLiveV3** | **LIVE** | Daily series requests 300 bars explicitly. Live, V2 loaded only 1 daily bar (needs 21 for EMA20), so it could never trade | eab27316...40f223 |
+
+- V3 NT8 copy sha256 12114eaa...0d4451; assembly 070e24dab6ef4a66bc522a3614c58b39.
+- V2 and V3 were both validated on ETH-hours 5-minute bars (how account mode runs) on the isolated Backtest account:
+  all 8 contracts 03-25..12-26 match reference C exactly (orb_c_live_v2_v3_validation.csv).
+- Deployed 2026-12-21 13:36 UTC (08:36 ET): deployment dep_50bddfe60dae, NT strategy id 389908838,
+  LDE05096807890010 / MES 03-27 / 5 min, Realtime, daily bars loaded = 298.
+- Trade logic, parameters and size are unchanged from research C. The live trade count starts at 0 with V3.
