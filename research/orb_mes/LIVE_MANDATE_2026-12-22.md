@@ -30,3 +30,9 @@
   Each stop is reported to Jay at once.
 - Never touch other accounts (Sim, APEX, LDF, failed LDE accounts), and never touch Jay's manual trading accounts.
 - Never ask for passwords or keys in chat.
+
+## Approval (Jay, 2026-12-22: "Agree to all")
+- On the new passed Lucid accounts, once linked: ORB C (OrbMesLiveV3, frozen) at 1 MES, one strategy per account, strategy-only.
+- MTF V4 stays SHADOW until it has about 30 forward trades. Then it gets a fresh review before any live use, and only on its own account.
+- Before deploying, Claude confirms each new account number with Jay. It also checks the account's balance, status and that it is flat.
+- Scheduled checks (9:14, 10:01) were updated to "live ORB paused".
