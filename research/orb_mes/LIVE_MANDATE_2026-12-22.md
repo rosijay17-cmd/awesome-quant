@@ -47,7 +47,7 @@ Dashboard numbers before deployment (2026-12-21 evening):
 | LDE05096807890012 | $52,089 | $4,089 | $7,220 | $5,131 |
 | LDE05096807890013 | $51,599 | $3,599 | $7,345 | $5,746 |
 | LDE05096807890014 | $51,159 | $3,159 | $5,945 | $4,786 |
-| LDE05096807890015 | $48,876 | $876 | $3,000 | $4,124 (not deployed; ask Jay) |
+| LDE05096807890015 | $48,876 | $876 | $3,000 | $4,124 (see below) |
 
 **OrbMesLiveV4** = OrbMesLiveV3 signal logic unchanged, with these differences:
 - 3 MES.
@@ -76,3 +76,25 @@ When Claude may stop a strategy (and then tell Jay at once):
 The $1,000 line replaces the 1-MES "$500" line. It sits between the strategy's own $900 guard and Lucid's $1,200 daily loss limit, so it only acts if the strategy's own guard misses.
 
 Scheduled checks at 9:14 and 10:01 were updated to watch these three deployments. The 15:46 resolve logs one ORB_C_LIVE_V4_<acct> row per account.
+
+## Update: 0015 added, no more manual trading (Jay, 2026-12-22)
+Jay first said "Leave 0015 alone for now", then changed it to "Actually bring 0015 into the fold. No more manual trading".
+
+**Deployment on 0015**
+- OrbMesLiveV3: frozen, 1 MES, guards 300/450, AllowedAccount set to LDE05096807890015 as a deploy parameter.
+- Deployment dep_ca4ee589db0c (NT id 389908846), MES 03-27 5-min.
+- Realtime at 01:15 UTC. The account was flat, with no orders and no other strategy, before deployment.
+- Why 1 MES rather than 3: 0015 has only $876 above the floor. V4's $900 daily guard alone is bigger than that.
+- 1 MES 2-year max drawdown: $572.
+
+**Accounts**
+- All four Lucid evals (0012–0015) are strategy-only.
+- Jay has stopped manual trading on them. Any position or order that did not come from the strategy is an alert.
+
+**Stop line**
+- 0015: Claude may stop at −$500 on the day.
+- 0012–0014: −$1,000 on the day.
+
+**Updates**
+- Jay is deleting his TradingView app. From now on, updates reach him only through Claude.
+- The TradingView MCP stays as the fallback price feed, and the B-opt 4h data comes from it.
