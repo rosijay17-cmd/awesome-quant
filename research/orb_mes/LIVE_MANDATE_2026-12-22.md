@@ -36,3 +36,43 @@
 - MTF V4 stays SHADOW until it has about 30 forward trades. Then it gets a fresh review before any live use, and only on its own account.
 - Before deploying, Claude confirms each new account number with Jay. It also checks the account's balance, status and that it is flat.
 - Scheduled checks (9:14, 10:01) were updated to "live ORB paused".
+
+## Update: V4 deployed (Jay, 2026-12-22: "Let's do 3 and deploy")
+The program is the Lucid **Daily EOD 50K eval** (not Flex). Rules: floor (MLL) $48,000, daily loss limit $1,200, consistency 40%, 2 trading days minimum.
+
+Dashboard numbers before deployment (2026-12-21 evening):
+
+| Account | Balance | Room to floor | Target | Still to go |
+|---|---|---|---|---|
+| LDE05096807890012 | $52,089 | $4,089 | $7,220 | $5,131 |
+| LDE05096807890013 | $51,599 | $3,599 | $7,345 | $5,746 |
+| LDE05096807890014 | $51,159 | $3,159 | $5,945 | $4,786 |
+| LDE05096807890015 | $48,876 | $876 | $3,000 | $4,124 (not deployed; ask Jay) |
+
+**OrbMesLiveV4** = OrbMesLiveV3 signal logic unchanged, with these differences:
+- 3 MES.
+- Guards: MaxDailyLossUsd 900, MaxDrawdownUsd 1350.
+- AllowedAccount limited to 0012/0013/0014.
+- Source sha256 67ac3c0bea94458018f5446ce4ffab9d0dc34a9cb01f5e5682002c027e0f24da.
+
+It is a new version, so its trade count starts at 0.
+
+Validation on the Backtest account (MES 12-26, 5-min, 2026-09-11 to 2026-12-11): V3 and V4 made the same 11 trades on the same dates and times. V4 P&L was exactly 3× V3: +$4,031.25 against +$1,343.75. Max drawdown was $742.50 against $247.50.
+
+Deployments (MES 03-27, 5-min, all Realtime at 2026-12-22 01:10 UTC, every account flat with no orders):
+
+| Account | Deployment | NT id |
+|---|---|---|
+| LDE05096807890012 | dep_4bce4963b357 | 389908843 |
+| LDE05096807890013 | dep_5c42e64a9b9b | 389908844 |
+| LDE05096807890014 | dep_6adca4eb1e33 | 389908845 |
+
+When Claude may stop a strategy (and then tell Jay at once):
+- the strategy is Faulted, stuck or frozen;
+- a second strategy appears on the account;
+- the account is down $1,000 on the day;
+- the account fails.
+
+The $1,000 line replaces the 1-MES "$500" line. It sits between the strategy's own $900 guard and Lucid's $1,200 daily loss limit, so it only acts if the strategy's own guard misses.
+
+Scheduled checks at 9:14 and 10:01 were updated to watch these three deployments. The 15:46 resolve logs one ORB_C_LIVE_V4_<acct> row per account.
