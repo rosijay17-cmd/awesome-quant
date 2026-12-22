@@ -98,3 +98,22 @@ Jay first said "Leave 0015 alone for now", then changed it to "Actually bring 00
 **Updates**
 - Jay is deleting his TradingView app. From now on, updates reach him only through Claude.
 - The TradingView MCP stays as the fallback price feed, and the B-opt 4h data comes from it.
+
+## Update: strategies frozen; 0015 failed; 0016 replaces it (2026-12-22)
+
+**Freeze**
+- The Dec 22 01:10 UTC deployments froze. Bars kept arriving, but CurrentBar stopped advancing, so OnBarUpdate stopped running.
+- Redeploys froze too, both headless (13:02 UTC) and in chart mode (13:31 UTC).
+- Likely cause: last night's hot ReloadNinjaScript. A strategy deployed before the reload kept running normally.
+- With Jay's yes, all ORB strategies were stopped. The fix is a full NinjaTrader restart, which is still pending (Jay is away from home).
+
+**0015 failed**
+- With no strategy running, Jay traded MNQ by hand on 0015: shorts from 9:43 to 9:44 and from 9:45 to 10:21 ET, about −$572 before fees.
+- That took 0015 through its $48,000 floor. Jay reports the account as failed.
+
+**0016 replaces 0015** (Jay: "0015 is blown. Replace with 0016.")
+- LDE05096807890016, Daily EOD 50K eval: balance $50,521, $2,521 above the floor, 1 trading day so far, profit target $3,000.
+- Plan: OrbMesLiveV3 at 1 MES, guards 300/450, AllowedAccount = LDE05096807890016. These are the same settings as 0015's slot.
+- Stop line: −$500 on the day.
+- Strategy-only. Any manual position or order is an alert.
+- 0016 is not yet in NinjaTrader's account list. It should appear after the restart.
