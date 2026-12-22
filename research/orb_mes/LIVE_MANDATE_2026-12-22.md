@@ -117,3 +117,17 @@ Jay first said "Leave 0015 alone for now", then changed it to "Actually bring 00
 - Stop line: −$500 on the day.
 - Strategy-only. Any manual position or order is an alert.
 - 0016 is not yet in NinjaTrader's account list. It should appear after the restart.
+
+## Redeployed after a full NinjaTrader restart (2026-12-22, 19:33 UTC)
+Jay restarted NinjaTrader: Lucid reconnected at 19:31:48 UTC. Before deploying, I checked that all four accounts were visible (0016 included), flat, had no orders and had no strategy running.
+
+| Account | Strategy | Deployment | NT id |
+|---|---|---|---|
+| 0012 | OrbMesLiveV4, 3 MES, 900/1350 | dep_6b0d4c344369 | 389908855 |
+| 0013 | OrbMesLiveV4, 3 MES, 900/1350 | dep_f7f1255fbaa4 | 389908856 |
+| 0014 | OrbMesLiveV4, 3 MES, 900/1350 | dep_4b9f34cc6fb1 | 389908857 |
+| 0016 | OrbMesLiveV3, 1 MES, 300/450 | dep_beb5e7999362 | 389908858 |
+
+All four were deployed headless on MES 03-27, 5-minute bars, and all reached Realtime. On the 19:35 bar close, the 5-minute series counter moved from 1073 to 1074 on all four, so they are not frozen.
+
+**Note on freeze checks:** check `runtime.currentBars[0]` from ListStrategies for the 5-minute series. `current_bar` in GetDeployedStrategyState can show the daily series (about 298), which barely moves. The 9:14, 9:21 and 10:01 scheduled checks were updated with the new deployment ids and this note.
