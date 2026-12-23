@@ -16,6 +16,17 @@ Ideas wait here until Jay picks one as "the one thing" at a Friday review. Only 
 - ODR, opening drive retrace (research/playbook/ODR_opening_drive_retrace.md). Parked on 2026-12-21: "Stay focused on ORB for now".
 - Backtest of Jay's bearish thesis: displacement from the POI plus a bearish engulfing candle.
 - MACD anti-strategy research (MacdAntiV1).
+- **Asia sweep study** (Jay, 2026-12-23; queued next, after the 1H and pullback studies prove the NT data pipe). Measured on 2 years of MES:
+  - How often the NY open (9:30–11:00) takes out the Asia high (18:00–02:00 ET), the Asia low, both, or neither, and how often it then reverses vs keeps going.
+  - Correlates that might predict a sweep before NY picks its real direction:
+    - Asia range size and Asia trend (close vs open);
+    - whether London (02:00–08:00) already took one side;
+    - where 9:30 opens inside the Asia range;
+    - gap vs PDH/PDL;
+    - daily EMA side;
+    - 8:30 news day;
+    - day of week.
+  - Tie-in: do ORB C signals that follow a sweep of the opposite Asia extreme win more or less?
 
 ## How an idea gets in
 - Jay says it.
