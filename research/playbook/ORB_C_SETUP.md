@@ -43,3 +43,4 @@ Think of it as a drive: **Daily = which direction** (the side rule), **1H = is t
 
 The 1H read is **context only, not a rule**. A 1H filter would be a new version (ORB D) and must pass the
 2-year backtest first (`research/orb_mes/OrbMesDomV3.cs`, HtfMode 4/5). Earlier HTF tests (4H EMA, weekly/daily candles) made C *worse*.
+**Tested 2026-12-23: ORB D rejected.** The 1H filter was worse than plain C in both years (2-yr +$2,438 vs +$2,832). See `research/orb_mes/orb_mes_results_1h_filter.md`. Only the Daily must align.
