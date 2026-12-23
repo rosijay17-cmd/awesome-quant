@@ -13,3 +13,15 @@ If the ORB strategies are off, frozen, or missing on any Lucid account:
 Why: on 2026-12-22 the strategies froze and Jay traded MNQ by hand on 0015. About −$572 in one hour failed the account. With no plan ready, panic reached for the old habit.
 
 Like a pilot whose autopilot drops out: follow the checklist, don't improvise.
+
+## Rule 2: Apex performance account, small boring days (added 2026-12-23)
+
+Payout target: the 30% consistency rule plus a best day of $750 means $2,500 total profit is needed, over at least 7 more trading days. Any day above $750 raises that bar.
+
+1. **Daily profit stop: +$350.** Reach it and stop trading for the day.
+2. **Daily loss stop: −$250.** Reach it and stop trading for the day. No revenge trades.
+3. **Feeling check before the open:** if you feel stressed, angry or desperate, there is no trading that day. Go run with your son instead.
+
+Why: on 2026-12-22 and 2026-12-23, money stress pushed trades that blew accounts. The goal on this account is a payout, not a big day.
+
+The numbers get reviewed at the Friday review.
