@@ -27,6 +27,11 @@ Ideas wait here until Jay picks one as "the one thing" at a Friday review. Only 
     - 8:30 news day;
     - day of week.
   - Tie-in: do ORB C signals that follow a sweep of the opposite Asia extreme win more or less?
+  - Sweep measures, done the same way for high sweeps and low sweeps (Jay, 2026-12-23):
+    - depth: how far past the Asia extreme it went, in points and as a % of the Asia range (a poke vs a flush);
+    - snap-back: whether a 5-min bar closes back inside the Asia range, and how many bars that takes;
+    - then the "true commitment" move: how far price travels the other way afterward (in Asia-range units and in R), and whether it reaches the opposite Asia extreme.
+  - Trust a pattern only if it holds in both years separately and has a decent sample (15+ days per bucket).
 
 ## How an idea gets in
 - Jay says it.
