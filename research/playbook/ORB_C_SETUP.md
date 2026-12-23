@@ -24,3 +24,22 @@ Shorts are the mirror image: close below the OR low and below yesterday's low.
 - Take it at **1 MES**, bracket on, hands off. Move the stop only on the breakeven alert.
 - Wide-box days make 1R large. In the example a full 2R win (~$449) is above the +$350 daily profit stop. **Open question for the Friday review:** accept that on a winner, or cap the target near $350.
 - Feeling check before you trade.
+
+## Top-down context: Daily → 1H → 5-min
+
+![ORB C top-down](img/orb_c_mtf.png)
+
+*Real NinjaTrader bars for Wed 2026-12-23. Chart script: `img/orb_c_mtf_chart.py`.*
+
+Think of it as a drive: **Daily = which direction** (the side rule), **1H = is the road clear**, **5-min = the actual entry**.
+
+| Timeframe | What to look at | Dec 23 |
+|---|---|---|
+| Daily | Yesterday's close vs 20-day EMA (the side rule); where PDH/PDL sit; inside day? | Long side. Inside day below Tue's 7431.50 high |
+| 1H | Price vs 1H 20 EMA; higher highs or lower highs since PDH | Flat, just above the EMA; lower highs since PDH. Caution |
+| 5-min | A close above OR high **and** PDH, 10:00–11:55, ER ≥ 0.30 | Never closed above the OR high. No entry |
+
+**PDH = yesterday's full-session high** (6 PM ET → 5 PM ET), not the Asia high. The Asia session belongs to *today's* overnight.
+
+The 1H read is **context only, not a rule**. A 1H filter would be a new version (ORB D) and must pass the
+2-year backtest first (`research/orb_mes/OrbMesDomV3.cs`, HtfMode 4/5). Earlier HTF tests (4H EMA, weekly/daily candles) made C *worse*.
