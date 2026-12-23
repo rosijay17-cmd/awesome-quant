@@ -20,6 +20,9 @@ namespace NinjaTrader.NinjaScript.Strategies
         private TimeZoneInfo etz;
         private double orH, orL, widthPct, sOpen, path, cumDel, wOpen, ePx, eRisk, pdh, pdl, rthH, rthL;
         private bool orReady, traded, beDone, haveRth;
+        // pullback study (LogPullbacks): path after each signal, measured independently of the trade
+        private bool pbOn, pbTouch1R, pbHalfBar, pbLevel; private int pbDir, pbBars; private double pbPx, pbR, pbLvl, pbHalf, pbMae1, pbMae2; private string pbDate;
+        private System.Text.StringBuilder pbOut = new System.Text.StringBuilder();
         private DateTime lastWeekKey = DateTime.MinValue;
         private Dictionary<long, double[]> flow = new Dictionary<long, double[]>();
         private long[] bidSz = new long[10];
@@ -43,7 +46,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 WMin = 0.15; WMax = 0.80;
                 UseOrderFlow = false; RequireSessionDelta = false; MinBarDeltaPct = 0;
                 UseBookImbalance = false; BookLevels = 5; MinBookRatio = 1.2;
-                TradeFromYmd = 0; TradeToYmd = 0;
+                TradeFromYmd = 0; TradeToYmd = 0; LogPullbacks = false;
             }
             else if (State == State.Configure)
             {
@@ -58,6 +61,11 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
             else if (State == State.Terminated)
             {
+                if (LogPullbacks && pbOut.Length > 0)
+                {
+                    Print("PBSTATS_BEGIN\n" + pbOut.ToString() + "PBSTATS_END");
+                    try { System.IO.File.AppendAllText(System.IO.Path.Combine(NinjaTrader.Core.Globals.UserDataDir, "orb_pullback_stats.csv"), pbOut.ToString()); } catch { }
+                }
                 if (UseOrderFlow || UseBookImbalance)
                     Print(string.Format("OrbMesDomV3 skips: noFlowData={0} flowDisagree={1} bookDisagree={2}", skipNoFlow, skipFlow, skipBook));
             }
@@ -142,6 +150,30 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
             double er = path > 0 ? Math.Abs(Close[0] - sOpen) / path : 0;
 
+            if (pbOn)   // follow the signal: depth of pullback (in R) before +1R and before +2R, outcome = 2R or OR-mid first
+            {
+                pbBars++;
+                double adv = pbDir > 0 ? (pbPx - Low[0]) / pbR : (High[0] - pbPx) / pbR;
+                double fav = pbDir > 0 ? (High[0] - pbPx) / pbR : (pbPx - Low[0]) / pbR;
+                bool hitStop = adv >= 1.0, hit2 = fav >= 2.0;
+                if (!pbTouch1R) pbMae1 = Math.Max(pbMae1, Math.Min(adv, 1.0));
+                pbMae2 = Math.Max(pbMae2, Math.Min(adv, 1.0));
+                if (pbDir > 0 ? Low[0] <= pbHalf : High[0] >= pbHalf) pbHalfBar = true;
+                if (pbDir > 0 ? Low[0] <= pbLvl : High[0] >= pbLvl) pbLevel = true;
+                if (fav >= 1.0) pbTouch1R = true;
+                string res = null;
+                if (hitStop && hit2) res = "both_same_bar";
+                else if (hitStop) res = "stop";
+                else if (hit2) res = "2R";
+                else if (hm >= 1545) res = "time";
+                if (res != null)
+                {
+                    pbOut.AppendLine(string.Format("{0},{1},{2:F2},{3:F2},{4},{5:F3},{6:F3},{7},{8},{9}",
+                        pbDate, pbDir > 0 ? "L" : "S", pbPx, pbR, res, pbMae1, pbMae2, pbHalfBar ? 1 : 0, pbLevel ? 1 : 0, pbBars));
+                    pbOn = false;
+                }
+            }
+
             if (hm >= 930 && hm <= 955)
             {
                 orH = double.IsNaN(orH) ? High[0] : Math.Max(orH, High[0]);
@@ -221,6 +253,13 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
 
             double mid = (orH + orL) / 2;
+            if (LogPullbacks && !pbOn)
+            {
+                pbOn = true; pbDir = goL ? 1 : -1; pbPx = Close[0]; pbR = Math.Abs(Close[0] - mid); pbBars = 0;
+                pbLvl = goL ? (ModeBase == 3 ? Math.Max(orH, pdh) : orH) : (ModeBase == 3 ? Math.Min(orL, pdl) : orL);
+                pbHalf = (High[0] + Low[0]) / 2; pbMae1 = 0; pbMae2 = 0; pbTouch1R = false; pbHalfBar = false; pbLevel = false;
+                pbDate = closeEt.ToString("yyyy-MM-dd HH:mm");
+            }
             if (goL)
             {
                 eRisk = Close[0] - mid; ePx = Close[0]; beDone = false;
@@ -269,6 +308,8 @@ namespace NinjaTrader.NinjaScript.Strategies
         public int TradeFromYmd { get; set; }
         [NinjaScriptProperty][Display(Name = "Trade to, exclusive (yyyymmdd, 0 = off)", Order = 2, GroupName = "Window")]
         public int TradeToYmd { get; set; }
+        [NinjaScriptProperty][Display(Name = "Log pullback study (research)", Order = 3, GroupName = "Window")]
+        public bool LogPullbacks { get; set; }
         #endregion
     }
 }
