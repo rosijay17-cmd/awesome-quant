@@ -14,8 +14,8 @@ One-time install, after the close (the build reloads scripts, so don't do it mid
 3. Optional, to get texts or emails: Tools → Options → General → Share Services, add an Email service (call it e.g. "Email", use an email-to-text address for SMS). Then enter that name in the indicator's "Share service name" field.
 4. Leave the chart open while NT8 runs. Alerts fire in real time only.
 
-## Layer 2: phone push from Claude (backup)
-The 10:01 ET scheduled check pushes to the phone at ORB C entry, at 1R/breakeven, at the exit, when there's no trade by 12:01, and on Rule 2 lines. It can arrive 1–2 minutes after the bar closes.
+## Layer 2: email from Claude (backup)
+The phone push test did not arrive, so on 2026-12-23 Jay chose email ("Yes. Email."). The test email arrived. The 10:01 ET scheduled check emails Jay's own Gmail (subject "ORB C ALERT: ...") at ORB C entry, at 1R/breakeven, at the exit, when there's no trade by 12:01, and on Rule 2 lines. It can arrive 1–2 minutes after the bar closes.
 
 ## Manual flow when the alert fires
 1. Feeling check. If you're stressed, angry or desperate, skip it.
