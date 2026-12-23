@@ -137,3 +137,4 @@ All four were deployed headless on MES 03-27, 5-minute bars, and all reached Rea
 - Jay: "I blew the accounts." At about 08:07 ET, CrossTrade showed no strategy on any account, the Lucid connection was disconnected, and every account was flat.
 - Jay: "Switch it to apex account on ninja trader." The scheduled checks (9:14 and 10:01) now only watch the Apex performance account PAAPEX3535160000036, against Rule 2 (+$350 / −$250 / $750 cap). Nothing is touched, and no account has stop authority.
 - Jay says ORB also runs on Sim. CrossTrade did not see it on Sim101 or SimAccount2; it may be running in chart mode.
+- 2026-12-23 13:17 UTC: Jay said yes ("Yeah, yeah, please do"), so I deployed OrbMesLiveV4 on **Sim101** (3 MES, guards 900/1350, AllowedAccount=Sim101) as dep_499411ed298e (NT 389908877). It reached Realtime. This is simulated money only. The chart copy should stay disabled so two ORBs don't trade Sim101.
