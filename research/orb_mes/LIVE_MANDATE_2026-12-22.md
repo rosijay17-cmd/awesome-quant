@@ -131,3 +131,9 @@ Jay restarted NinjaTrader: Lucid reconnected at 19:31:48 UTC. Before deploying, 
 All four were deployed headless on MES 03-27, 5-minute bars, and all reached Realtime. On the 19:35 bar close, the 5-minute series counter moved from 1073 to 1074 on all four, so they are not frozen.
 
 **Note on freeze checks:** check `runtime.currentBars[0]` from ListStrategies for the 5-minute series. `current_bar` in GetDeployedStrategyState can show the daily series (about 298), which barely moves. The 9:14, 9:21 and 10:01 scheduled checks were updated with the new deployment ids and this note.
+
+## 2026-12-23: Lucid mandate ended
+
+- Jay: "I blew the accounts." At about 08:07 ET, CrossTrade showed no strategy on any account, the Lucid connection was disconnected, and every account was flat.
+- Jay: "Switch it to apex account on ninja trader." The scheduled checks (9:14 and 10:01) now only watch the Apex performance account PAAPEX3535160000036, against Rule 2 (+$350 / −$250 / $750 cap). Nothing is touched, and no account has stop authority.
+- Jay says ORB also runs on Sim. CrossTrade did not see it on Sim101 or SimAccount2; it may be running in chart mode.
