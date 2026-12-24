@@ -77,7 +77,23 @@ for i, y in enumerate(ymds):
         others.sort(); med = others[len(others) // 2]
         r["news_proxy"] = int((b830[0][2] - b830[0][3]) > 2.5 * max(med, 0.25))
     if not (AL < o930 < AH):
-        r["result"] = "open_outside_asia"; rows.append(r); continue
+        r["result"] = "open_outside_asia"
+        up = o930 >= AH; lvl, opp, mid = (AH, AL, (AH + AL) / 2) if up else (AL, AH, (AH + AL) / 2)
+        r["out_side"] = "above_asia" if up else "below_asia"
+        r["out_dist_asia_units"] = round(((o930 - AH) if up else (AL - o930)) / AR, 2)
+        touch = next((k for k, x in enumerate(ny) if (x[3] <= AH if up else x[2] >= AL)), None)
+        rejoin = next((k for k, x in enumerate(ny) if (x[4] < AH if up else x[4] > AL)), None)
+        if rejoin is not None:
+            after = [x for x in rth if x[0] > ny[rejoin][0]]
+            r["out_result"] = ("rejoin_full" if any((x[3] < AL) if up else (x[2] > AH) for x in after) else
+                               "rejoin_mid" if any((x[3] <= mid) if up else (x[2] >= mid) for x in after) else "rejoin_shallow")
+            r["out_rejoin_time"] = ny[rejoin][0].strftime("%H:%M")
+        else:
+            r["out_result"] = "retest_held" if touch is not None else "never_touched"
+        away = max(((x[2] - o930) if up else (o930 - x[3])) for x in rth)
+        r["out_run_away_asia_units"] = round(away / AR, 2)
+        r["out_rth_close_dir"] = "away" if ((rth[-1][4] > o930) if up else (rth[-1][4] < o930)) else "back"
+        rows.append(r); continue
     hi_i = next((k for k, x in enumerate(ny) if x[2] > AH), None)
     lo_i = next((k for k, x in enumerate(ny) if x[3] < AL), None)
     r["swept"] = "both" if hi_i is not None and lo_i is not None else "high" if hi_i is not None else "low" if lo_i is not None else "neither"
@@ -111,7 +127,8 @@ for i, y in enumerate(ymds):
 os.makedirs(out, exist_ok=True)
 keys = ["date", "year", "dow", "asia_range", "asia_trend", "london_took", "open_pos", "gap", "ema_side", "news_proxy",
         "result", "swept", "first_side", "sweep_time", "depth_pts", "depth_pct_asia", "snap_bars", "commit_asia_units",
-        "reached_opposite", "continuation_run_asia_units"]
+        "reached_opposite", "continuation_run_asia_units",
+        "out_side", "out_dist_asia_units", "out_result", "out_rejoin_time", "out_run_away_asia_units", "out_rth_close_dir"]
 with open(os.path.join(out, "asia_sweep_days.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=keys); w.writeheader()
     for r in rows: w.writerow({k: r.get(k, "") for k in keys})

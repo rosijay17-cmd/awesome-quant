@@ -41,7 +41,32 @@ gap vs prior RTH high/low, high vs low sweeps.
 Depth looks powerful (a "flush" > 30% of the Asia range continued 66% / 37%; a "poke" < 10% never continued), but depth is only known
 once the move is over. It can't be used as an entry filter without a live rule ("if price is X% past, then…"), which would need its own test.
 
+## Days that open OUTSIDE the Asia range (252 days, 51%) — added 2026-12-24
+Full breakdown: `asia_outside_breakdown.txt`. Question: does NY come back inside the Asia range, or keep going?
+**Back inside** = a 5-min close back inside the Asia range before 11:00. **Stays out** = no such close (40% never even touched the Asia extreme).
+
+| | Y1 (132) | Y2 (120) | All (252) |
+|---|---|---|---|
+| Stays out | 45% | 53% | **49%** |
+| Back inside | 55% | 47% | **51%** |
+| …and reaches the Asia midpoint | 51% | 32% | 42% |
+| …and reaches the other Asia extreme | 40% | 22% | 32% |
+
+Above vs below the Asia range behave the same. Rejoins happen early: 63 of 128 by 9:44, 110 of 128 by 10:14.
+
+### What predicts it (known AT 9:30; holds in both years, 15+ days per bucket)
+| Factor at 9:30 | Y1 | Y2 |
+|---|---|---|
+| **Open just past the Asia extreme (< 0.27 × Asia range)** | back inside **74%** | back inside **78%** |
+| Open moderately past (0.27–0.78 ×) | back inside 61% | back inside 51% |
+| **Open far past (≥ 0.78 × Asia range)** | stays out **71%** | stays out **88%** |
+| Open also beyond yesterday's RTH high/low (same side) | stays out 51% | stays out 70% |
+| Open still inside yesterday's RTH range | back inside 60% | back inside 64% |
+
+Distance is the strongest factor in the whole study, and it's known at the open: a small overshoot usually gets pulled back in;
+a big one usually runs. Asia range size, daily trend, 8:30 spike and day of week add nothing reliable here.
+Y2 was a stronger trend year than Y1 (fewer full reversals), so treat the "other extreme" numbers as regime-dependent.
+
 ## Not covered yet
-- The 51% of days that open outside the Asia range.
 - ORB C tie-in (needs the per-trade ORB C list; comes with the OrbMesDomV4 run).
 - 8:30 news uses a price-spike proxy, not a real calendar.

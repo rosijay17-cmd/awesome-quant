@@ -1,0 +1,79 @@
+days opening outside Asia: 252 Counter({'above_asia': 148, 'below_asia': 104})
+
+BASE
+  all outside days                   Y1 n=132 | stays out  45% (never touched 35%, retest held 11%) | back inside  55% -> mid  51%, other side  40%
+  all outside days                   Y2 n=120 | stays out  53% (never touched 45%, retest held  8%) | back inside  47% -> mid  32%, other side  22%
+  all outside days                   ALL n=252 | stays out  49% (never touched 40%, retest held 10%) | back inside  51% -> mid  42%, other side  32%
+  above_asia                         Y1 n= 79 | stays out  44% (never touched 32%, retest held 13%) | back inside  56% -> mid  52%, other side  42%
+  above_asia                         Y2 n= 69 | stays out  55% (never touched 48%, retest held  7%) | back inside  45% -> mid  35%, other side  25%
+  above_asia                         ALL n=148 | stays out  49% (never touched 39%, retest held 10%) | back inside  51% -> mid  44%, other side  34%
+  below_asia                         Y1 n= 53 | stays out  47% (never touched 40%, retest held  8%) | back inside  53% -> mid  49%, other side  38%
+  below_asia                         Y2 n= 51 | stays out  51% (never touched 41%, retest held 10%) | back inside  49% -> mid  29%, other side  20%
+  below_asia                         ALL n=104 | stays out  49% (never touched 40%, retest held  9%) | back inside  51% -> mid  39%, other side  29%
+
+DISTANCE of 9:30 open past the Asia extreme (Asia-range units): terciles 0.27 / 0.78
+  close  (< 0.27)                    Y1 n= 46 | stays out  26% (never touched 11%, retest held 15%) | back inside  74% -> mid  67%, other side  57%
+  close  (< 0.27)                    Y2 n= 37 | stays out  22% (never touched 11%, retest held 11%) | back inside  78% -> mid  57%, other side  32%
+  close  (< 0.27)                    ALL n= 83 | stays out  24% (never touched 11%, retest held 13%) | back inside  76% -> mid  63%, other side  46%
+  middle                             Y1 n= 41 | stays out  39% (never touched 27%, retest held 12%) | back inside  61% -> mid  56%, other side  41%
+  middle                             Y2 n= 43 | stays out  49% (never touched 44%, retest held  5%) | back inside  51% -> mid  37%, other side  30%
+  middle                             ALL n= 84 | stays out  44% (never touched 36%, retest held  8%) | back inside  56% -> mid  46%, other side  36%
+  far    (>= 0.78)                   Y1 n= 45 | stays out  71% (never touched 67%, retest held  4%) | back inside  29% -> mid  29%, other side  22%
+  far    (>= 0.78)                   Y2 n= 40 | stays out  88% (never touched 78%, retest held 10%) | back inside  12% -> mid   5%, other side   5%
+  far    (>= 0.78)                   ALL n= 85 | stays out  79% (never touched 72%, retest held  7%) | back inside  21% -> mid  18%, other side  14%
+
+ASIA RANGE size: terciles 18.75 / 32.5 pts
+  small                              Y1 n= 57 | stays out  49% (never touched 39%, retest held 11%) | back inside  51% -> mid  49%, other side  39%
+  small                              Y2 n= 27 | stays out  63% (never touched 52%, retest held 11%) | back inside  37% -> mid  33%, other side  26%
+  small                              ALL n= 84 | stays out  54% (never touched 43%, retest held 11%) | back inside  46% -> mid  44%, other side  35%
+  mid                                Y1 n= 42 | stays out  36% (never touched 24%, retest held 12%) | back inside  64% -> mid  64%, other side  52%
+  mid                                Y2 n= 42 | stays out  45% (never touched 43%, retest held  2%) | back inside  55% -> mid  38%, other side  24%
+  mid                                ALL n= 84 | stays out  40% (never touched 33%, retest held  7%) | back inside  60% -> mid  51%, other side  38%
+  large                              Y1 n= 33 | stays out  52% (never touched 42%, retest held  9%) | back inside  48% -> mid  36%, other side  27%
+  large                              Y2 n= 51 | stays out  55% (never touched 43%, retest held 12%) | back inside  45% -> mid  27%, other side  20%
+  large                              ALL n= 84 | stays out  54% (never touched 43%, retest held 11%) | back inside  46% -> mid  31%, other side  23%
+
+DAILY TREND (prior close vs 20-day EMA)
+  outside WITH daily trend           Y1 n= 75 | stays out  41% (never touched 25%, retest held 16%) | back inside  59% -> mid  57%, other side  45%
+  outside WITH daily trend           Y2 n= 60 | stays out  52% (never touched 43%, retest held  8%) | back inside  48% -> mid  37%, other side  25%
+  outside WITH daily trend           ALL n=135 | stays out  46% (never touched 33%, retest held 13%) | back inside  54% -> mid  48%, other side  36%
+  outside AGAINST daily trend        Y1 n= 57 | stays out  51% (never touched 47%, retest held  4%) | back inside  49% -> mid  42%, other side  33%
+  outside AGAINST daily trend        Y2 n= 60 | stays out  55% (never touched 47%, retest held  8%) | back inside  45% -> mid  28%, other side  20%
+  outside AGAINST daily trend        ALL n=117 | stays out  53% (never touched 47%, retest held  6%) | back inside  47% -> mid  35%, other side  26%
+
+GAP vs prior RTH high/low
+  also outside PDH/PDL same side     Y1 n= 65 | stays out  51% (never touched 48%, retest held  3%) | back inside  49% -> mid  45%, other side  34%
+  also outside PDH/PDL same side     Y2 n= 60 | stays out  70% (never touched 60%, retest held 10%) | back inside  30% -> mid  22%, other side  12%
+  also outside PDH/PDL same side     ALL n=125 | stays out  60% (never touched 54%, retest held  6%) | back inside  40% -> mid  34%, other side  23%
+  inside prior RTH range             Y1 n= 67 | stays out  40% (never touched 22%, retest held 18%) | back inside  60% -> mid  57%, other side  46%
+  inside prior RTH range             Y2 n= 59 | stays out  36% (never touched 29%, retest held  7%) | back inside  64% -> mid  44%, other side  34%
+  inside prior RTH range             ALL n=126 | stays out  38% (never touched 25%, retest held 13%) | back inside  62% -> mid  51%, other side  40%
+
+8:30 SPIKE (proxy)
+  8:30 spike                         Y1 n= 33 | stays out  52% (never touched 42%, retest held  9%) | back inside  48% -> mid  45%, other side  36%
+  8:30 spike                         Y2 n= 26 | stays out  62% (never touched 54%, retest held  8%) | back inside  38% -> mid  27%, other side  23%
+  8:30 spike                         ALL n= 59 | stays out  56% (never touched 47%, retest held  8%) | back inside  44% -> mid  37%, other side  31%
+  no spike                           Y1 n= 99 | stays out  43% (never touched 32%, retest held 11%) | back inside  57% -> mid  53%, other side  41%
+  no spike                           Y2 n= 94 | stays out  51% (never touched 43%, retest held  9%) | back inside  49% -> mid  34%, other side  22%
+  no spike                           ALL n=193 | stays out  47% (never touched 37%, retest held 10%) | back inside  53% -> mid  44%, other side  32%
+
+DAY OF WEEK
+  Mon                                Y1 n= 32 | stays out  53% (never touched 38%, retest held 16%) | back inside  47% -> mid  38%, other side  31%
+  Mon                                Y2 n= 23 | stays out  61% (never touched 48%, retest held 13%) | back inside  39% -> mid  39%, other side  30%
+  Mon                                ALL n= 55 | stays out  56% (never touched 42%, retest held 15%) | back inside  44% -> mid  38%, other side  31%
+  Tue                                Y1 n= 25 | stays out  32% (never touched 20%, retest held 12%) | back inside  68% -> mid  68%, other side  52%
+  Tue                                Y2 n= 25 | stays out  44% (never touched 36%, retest held  8%) | back inside  56% -> mid  40%, other side  28%
+  Tue                                ALL n= 50 | stays out  38% (never touched 28%, retest held 10%) | back inside  62% -> mid  54%, other side  40%
+  Wed                                Y1 n= 26 | stays out  42% (never touched 38%, retest held  4%) | back inside  58% -> mid  58%, other side  46%
+  Wed                                Y2 n= 24 | stays out  62% (never touched 50%, retest held 12%) | back inside  38% -> mid  21%, other side  21%
+  Wed                                ALL n= 50 | stays out  52% (never touched 44%, retest held  8%) | back inside  48% -> mid  40%, other side  34%
+  Thu                                Y1 n= 22 | stays out  41% (never touched 36%, retest held  5%) | back inside  59% -> mid  55%, other side  45%
+  Thu                                Y2 n= 23 | stays out  48% (never touched 48%, retest held  0%) | back inside  52% -> mid  26%, other side  17%
+  Thu                                ALL n= 45 | stays out  44% (never touched 42%, retest held  2%) | back inside  56% -> mid  40%, other side  31%
+  Fri                                Y1 n= 27 | stays out  56% (never touched 41%, retest held 15%) | back inside  44% -> mid  41%, other side  30%
+  Fri                                Y2 n= 25 | stays out  52% (never touched 44%, retest held  8%) | back inside  48% -> mid  36%, other side  16%
+  Fri                                ALL n= 52 | stays out  54% (never touched 42%, retest held 12%) | back inside  46% -> mid  38%, other side  23%
+
+RTH close direction vs 9:30 open: Counter({'back': 132, 'away': 120})
+run away from Asia, median (Asia units): 0.955
+rejoin time: Counter({'9:30-9:44': 63, '9:45-10:14': 47, '10:15-11:00': 18})
