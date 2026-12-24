@@ -25,3 +25,12 @@ Payout target: the 30% consistency rule plus a best day of $750 means $2,500 tot
 Why: on 2026-12-22 and 2026-12-23, money stress pushed trades that blew accounts. The goal on this account is a payout, not a big day.
 
 The numbers get reviewed at the Friday review.
+
+## Rule 3: Claude never places manual trades (added 2026-12-24)
+
+1. **Claude places no manual trades for Jay on any account.** That includes buying, selling, flattening into a new position, and moving a stop or target by hand. It holds even if Jay asks, even on a calm day.
+2. **The only orders are the strategy's own.** They come from a strategy that was picked at a Friday review and deployed on Jay's calm, explicit yes.
+3. **Exception:** a closing or cancelling action, only if Jay asks, to get flat or remove a stray order. It must not open anything new.
+4. **Lock the doors** (Jay's plan): the new account is in Jay's name; Jay's brother holds the email, the password, the 2FA phone and the recovery options; no saved passwords on the phone or the computer; no trading apps on the phone; old accounts handed over or closed; NinjaTrader on a login only his brother can open.
+
+Why: on 2026-12-24 Jay broke Rule 2 because he had access and opportunity. Claude is also access. Take the opportunity away and the urge has nowhere to go.
