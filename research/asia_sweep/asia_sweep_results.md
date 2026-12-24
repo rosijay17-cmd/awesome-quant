@@ -30,6 +30,7 @@ Sessions (ET): Asia 18:00–02:00, London 02:00–08:00, NY window 09:30–11:00
 | Large Asia range (≥ 37.75 pts) | 20% / 24% | reversals rare |
 | **Sweep in the first 15 min (9:30–9:44)** | **40% / 39%** | edge |
 | Sweep 9:45–10:14 | 22% / 25% | reversals rare |
+| **Both: small range AND sweep by 9:44** | **58% / 45%** (n 26 / 22; continuation only 8% / 9%) | best combo, still small |
 | Thursday / Friday | 38–50% / 38–43% | mild, small samples |
 
 ## No usable signal (both years near base, or flips between years)
