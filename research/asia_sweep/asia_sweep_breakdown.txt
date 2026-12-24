@@ -1,0 +1,56 @@
+Asia range terciles: small < 24.0, large >= 37.75 pts
+
+BASE Y1: n=101 reversal 33% continuation 22%
+BASE Y2: n=119 reversal 34% continuation 15%
+BASE ALL: n=220 reversal 33% continuation 18%
+
+== first_side
+  high                         | Y1 n= 52 rev  27% cont  27% | Y2 n= 58 rev  34% cont  16% | ALL n=110 rev  31% cont  21%
+  low                          | Y1 n= 49 rev  39% cont  16% | Y2 n= 61 rev  33% cont  15% | ALL n=110 rev  35% cont  15%
+== asia_size
+  large                        | Y1 n= 25 rev  20% cont  24% | Y2 n= 50 rev  24% cont  14% | ALL n= 75 rev  23% cont  17%
+  mid                          | Y1 n= 33 rev  24% cont  24% | Y2 n= 41 rev  39% cont  20% | ALL n= 74 rev  32% cont  22%
+  small                        | Y1 n= 43 rev  47% cont  19% | Y2 n= 28 rev  43% cont  11% | ALL n= 71 rev  45% cont  15%
+== asia_trend_vs_sweep
+  trend away                   | Y1 n= 49 rev  31% cont  20% | Y2 n= 44 rev  34% cont  11% | ALL n= 93 rev  32% cont  16%
+  trend toward swept side      | Y1 n= 52 rev  35% cont  23% | Y2 n= 75 rev  33% cont  17% | ALL n=127 rev  34% cont  20%
+== london_vs_sweep
+  London took none             | Y1 n= 10 rev   0% cont  30% | Y2 n= 30 rev  23% cont  20% | ALL n= 40 rev  18% cont  22% (thin)
+  London took other side       | Y1 n= 32 rev  38% cont  19% | Y2 n= 23 rev  35% cont  17% | ALL n= 55 rev  36% cont  18%
+  London took same side        | Y1 n= 59 rev  36% cont  22% | Y2 n= 66 rev  38% cont  12% | ALL n=125 rev  37% cont  17%
+== open_near_swept
+  far(>2/3)                    | Y1 n=  9 rev  33% cont  22% | Y2 n=  9 rev  44% cont  22% | ALL n= 18 rev  39% cont  22% (thin)
+  middle                       | Y1 n= 37 rev  35% cont  24% | Y2 n= 37 rev  27% cont  14% | ALL n= 74 rev  31% cont  19%
+  near(<1/3)                   | Y1 n= 55 rev  31% cont  20% | Y2 n= 73 rev  36% cont  15% | ALL n=128 rev  34% cont  17%
+== gap_vs_sweep
+  inside PD range              | Y1 n= 71 rev  35% cont  24% | Y2 n= 88 rev  31% cont  17% | ALL n=159 rev  33% cont  20%
+  outside PD on swept side     | Y1 n= 16 rev  38% cont  12% | Y2 n= 20 rev  40% cont  10% | ALL n= 36 rev  39% cont  11%
+  outside PD other side        | Y1 n= 14 rev  14% cont  21% | Y2 n= 11 rev  45% cont   9% | ALL n= 25 rev  28% cont  16% (thin)
+== sweep_vs_trend
+  sweep AGAINST daily trend    | Y1 n= 53 rev  30% cont  21% | Y2 n= 65 rev  32% cont  11% | ALL n=118 rev  31% cont  15%
+  sweep WITH daily trend       | Y1 n= 48 rev  35% cont  23% | Y2 n= 54 rev  35% cont  20% | ALL n=102 rev  35% cont  22%
+== news
+  8:30 spike                   | Y1 n= 20 rev  40% cont  15% | Y2 n= 23 rev  30% cont  17% | ALL n= 43 rev  35% cont  16%
+  no spike                     | Y1 n= 81 rev  31% cont  23% | Y2 n= 96 rev  34% cont  15% | ALL n=177 rev  33% cont  19%
+== dow
+  Fri                          | Y1 n= 20 rev  50% cont  15% | Y2 n= 21 rev  38% cont  19% | ALL n= 41 rev  44% cont  17%
+  Mon                          | Y1 n= 13 rev  15% cont  15% | Y2 n= 21 rev  19% cont  29% | ALL n= 34 rev  18% cont  24% (thin)
+  Thu                          | Y1 n= 24 rev  38% cont  25% | Y2 n= 23 rev  43% cont   4% | ALL n= 47 rev  40% cont  15%
+  Tue                          | Y1 n= 22 rev  32% cont  18% | Y2 n= 28 rev  29% cont  11% | ALL n= 50 rev  30% cont  14%
+  Wed                          | Y1 n= 22 rev  23% cont  32% | Y2 n= 26 rev  38% cont  15% | ALL n= 48 rev  31% cont  23%
+== sweep_when
+  10:15-11:00                  | Y1 n= 11 rev  27% cont  36% | Y2 n=  8 rev  12% cont  12% | ALL n= 19 rev  21% cont  26% (thin)
+  9:30-9:44                    | Y1 n= 58 rev  40% cont  10% | Y2 n= 79 rev  39% cont  15% | ALL n=137 rev  39% cont  13%
+  9:45-10:14                   | Y1 n= 32 rev  22% cont  38% | Y2 n= 32 rev  25% cont  16% | ALL n= 64 rev  23% cont  27%
+== depth
+  10-30%                       | Y1 n= 25 rev  56% cont   4% | Y2 n= 34 rev  41% cont   3% | ALL n= 59 rev  47% cont   3%
+  flush >30%                   | Y1 n= 32 rev  19% cont  66% | Y2 n= 46 rev  28% cont  37% | ALL n= 78 rev  24% cont  49%
+  poke <10%                    | Y1 n= 44 rev  30% cont   0% | Y2 n= 39 rev  33% cont   0% | ALL n= 83 rev  31% cont   0%
+
+snap-back bars: median 1.0 | within 1 bar 0.5333333333333333 | within 3 bars 0.8388888888888889
+commitment after snap (Asia units): median 0.7 | >=0.5: 0.6111111111111112 | >=1.0: 0.36666666666666664
+depth % of Asia: median 18.05
+depth pts median 5.5 asia range median 30.125
+ depth median reversal 17.0
+ depth median failed_only 9.3
+ depth median continuation 90.05
