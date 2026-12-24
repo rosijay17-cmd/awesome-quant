@@ -2,12 +2,16 @@
 NinjaTrader 1-minute MNQ bars exported by CrossTrade GetBars (timestamps = bar CLOSE, UTC).
 Mirrors the indicator line by line: long-only, first qualifying EMA(5-ish, alpha .2)/VWAP cross only, ER(20) < 0.30 gate,
 target = entry + unit, stop = entry - unit/3, base slip 0.25 pt + $1.50 fee, stress slip 0.50 pt + $3.00 fee.
-Usage: python v3c_recompute.py <bars.json> <YYYY-MM-DD> [out.csv]
+Usage: python v3c_recompute.py <bars.json> <YYYY-MM-DD> [out.csv] [--last-entry HH:MM]
+--last-entry 11:00 = V3C-AM (research only, Jay 2026-12-24): only entries that open before 11:00 ET; a later first cross = NO_SETUP.
 """
 import json, sys, math, datetime as dt
 from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York"); TICK, PV = 0.25, 2.0
-src, day = sys.argv[1], dt.date.fromisoformat(sys.argv[2]); out = sys.argv[3] if len(sys.argv) > 3 else None
+args = sys.argv[1:]; CUT = 360
+if "--last-entry" in args:
+    i = args.index("--last-entry"); hh, mm = map(int, args[i+1].split(":")); CUT = hh*60 + mm - 570; del args[i:i+2]
+src, day = args[0], dt.date.fromisoformat(args[1]); out = args[2] if len(args) > 2 else None
 raw = json.load(open(src)); raw = raw.get("bars", raw)
 bars = []
 for x in raw:
@@ -26,7 +30,7 @@ else:
         if l < low: low, li = l, j
         vol += v; pv += v * (h + l + c) / 3; vw = pv / vol
         ema = c if j == 0 else 0.2 * c + 0.8 * ema; es[j], vs[j] = ema, vw
-        if j < 8 or j + 1 >= 360: continue
+        if j < 8 or j + 1 >= CUT: continue
         if not (li <= j - 3 and ema > vw and es[j-1] <= vs[j-1] and es[j-2] <= vs[j-2] and es[j-3] <= vs[j-3]
                 and ema > es[j-1] > es[j-2] > es[j-3] and c > vw): continue
         unit = vw - low
