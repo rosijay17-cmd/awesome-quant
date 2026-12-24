@@ -33,6 +33,11 @@ Ideas wait here until Jay picks one as "the one thing" at a Friday review. Only 
     - then the "true commitment" move: how far price travels the other way afterward (in Asia-range units and in R), and whether it reaches the opposite Asia extreme.
   - Trust a pattern only if it holds in both years separately and has a decent sample (15+ days per bucket).
 
+- Scalp setups from an SMB Capital video (Jay, 2026-12-24). Both get tested as written rules on MES/MNQ 1-min bars with real costs before anything else:
+  - Second Chance Scalp: price ranges, breaks the range floor, rallies back up to the broken floor from below, and gets rejected there. Short on the rejection, stop just above the level. Mirror version for longs at a broken ceiling.
+  - ABC Scalp: a sharp leg down (A), a V-bottom that reclaims the fast EMA (B), a higher-low pullback that holds (C), then long on the break of B. Overlaps with V3C (an EMA/VWAP reclaim after the day's low), so compare against V3C-AM rather than adding a near-copy.
+  - Cost check first: on a small target, costs (MES $1.24 + about 0.5 pt slippage) are a big share of the win.
+
 ## How an idea gets in
 - Jay says it.
 - Claude writes one line here.
