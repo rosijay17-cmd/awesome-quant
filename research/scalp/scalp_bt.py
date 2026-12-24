@@ -115,7 +115,7 @@ def signals_abc(b, side):
         i = j + 1 if done else i + 1
     return out
 
-def run(setup, k, slip, fee):
+def run(setup, k, slip, fee, maxn=3):
     trades = []
     for d in dates:
         b = [days[d][m] for m in range(571, 961)]
@@ -127,7 +127,7 @@ def run(setup, k, slip, fee):
                 for e, trig, stp in signals_abc(b, side): cand.append((e, side, trig, stp))
         cand.sort(); busy = -1; n = 0
         for e, side, trig, stp in cand:
-            if e <= busy or e < FIRST or e >= LAST or n >= 3: continue
+            if e <= busy or e < FIRST or e >= LAST or n >= maxn: continue
             o = b[e][1]
             if trig is None: entry = o + side*slip
             else: entry = (max(trig, o) if side > 0 else min(trig, o)) + side*slip
