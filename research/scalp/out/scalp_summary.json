@@ -1,0 +1,371 @@
+{
+ "sessions": 493,
+ "first": "2024-12-16",
+ "last": "2026-12-23",
+ "SC_1.0R": {
+  "all": {
+   "trades": 1469,
+   "win_pct": 41.5,
+   "net": -5903.0,
+   "pf": 0.72,
+   "avg": -4.02,
+   "maxdd": 6174.5
+  },
+  "stress": -9270.5,
+  "y1": {
+   "trades": 744,
+   "win_pct": 41.4,
+   "net": -3166.0,
+   "pf": 0.66,
+   "avg": -4.26,
+   "maxdd": 3181.5
+  },
+  "y2": {
+   "trades": 725,
+   "win_pct": 41.5,
+   "net": -2737.0,
+   "pf": 0.77,
+   "avg": -3.78,
+   "maxdd": 3008.5
+  },
+  "long": {
+   "trades": 811,
+   "win_pct": 40.4,
+   "net": -4293.0,
+   "pf": 0.62,
+   "avg": -5.29,
+   "maxdd": 4308.5
+  },
+  "short": {
+   "trades": 658,
+   "win_pct": 42.7,
+   "net": -1610.0,
+   "pf": 0.84,
+   "avg": -2.45,
+   "maxdd": 1978.0
+  },
+  "am": {
+   "trades": 664,
+   "win_pct": 40.1,
+   "net": -3928.5,
+   "pf": 0.66,
+   "avg": -5.92,
+   "maxdd": 4203.5
+  },
+  "pm": {
+   "trades": 805,
+   "win_pct": 42.6,
+   "net": -1974.5,
+   "pf": 0.8,
+   "avg": -2.45,
+   "maxdd": 2093.5
+  },
+  "gross_per_trade": -2.52,
+  "avg_risk_pts": 12.12
+ },
+ "SC_1.5R": {
+  "all": {
+   "trades": 1469,
+   "win_pct": 34.2,
+   "net": -5680.0,
+   "pf": 0.77,
+   "avg": -3.87,
+   "maxdd": 5700.0
+  },
+  "stress": -9264.5,
+  "y1": {
+   "trades": 744,
+   "win_pct": 35.5,
+   "net": -2313.5,
+   "pf": 0.78,
+   "avg": -3.11,
+   "maxdd": 2352.5
+  },
+  "y2": {
+   "trades": 725,
+   "win_pct": 33.0,
+   "net": -3366.5,
+   "pf": 0.76,
+   "avg": -4.64,
+   "maxdd": 3553.0
+  },
+  "long": {
+   "trades": 814,
+   "win_pct": 34.9,
+   "net": -3831.0,
+   "pf": 0.7,
+   "avg": -4.71,
+   "maxdd": 3878.0
+  },
+  "short": {
+   "trades": 655,
+   "win_pct": 33.4,
+   "net": -1849.0,
+   "pf": 0.84,
+   "avg": -2.82,
+   "maxdd": 2021.0
+  },
+  "am": {
+   "trades": 652,
+   "win_pct": 34.0,
+   "net": -3830.0,
+   "pf": 0.7,
+   "avg": -5.87,
+   "maxdd": 3958.0
+  },
+  "pm": {
+   "trades": 817,
+   "win_pct": 34.4,
+   "net": -1850.0,
+   "pf": 0.84,
+   "avg": -2.26,
+   "maxdd": 2252.0
+  },
+  "gross_per_trade": -2.37,
+  "avg_risk_pts": 12.14
+ },
+ "SC_2.0R": {
+  "all": {
+   "trades": 1468,
+   "win_pct": 29.6,
+   "net": -4624.0,
+   "pf": 0.82,
+   "avg": -3.15,
+   "maxdd": 5351.0
+  },
+  "stress": -8135.5,
+  "y1": {
+   "trades": 744,
+   "win_pct": 31.5,
+   "net": -1698.0,
+   "pf": 0.85,
+   "avg": -2.28,
+   "maxdd": 2166.5
+  },
+  "y2": {
+   "trades": 724,
+   "win_pct": 27.8,
+   "net": -2926.0,
+   "pf": 0.81,
+   "avg": -4.04,
+   "maxdd": 3466.0
+  },
+  "long": {
+   "trades": 811,
+   "win_pct": 29.5,
+   "net": -4132.0,
+   "pf": 0.7,
+   "avg": -5.09,
+   "maxdd": 4226.0
+  },
+  "short": {
+   "trades": 657,
+   "win_pct": 29.8,
+   "net": -492.0,
+   "pf": 0.96,
+   "avg": -0.75,
+   "maxdd": 1563.0
+  },
+  "am": {
+   "trades": 637,
+   "win_pct": 29.4,
+   "net": -3433.5,
+   "pf": 0.75,
+   "avg": -5.39,
+   "maxdd": 4134.5
+  },
+  "pm": {
+   "trades": 831,
+   "win_pct": 29.8,
+   "net": -1190.5,
+   "pf": 0.91,
+   "avg": -1.43,
+   "maxdd": 2181.0
+  },
+  "gross_per_trade": -1.65,
+  "avg_risk_pts": 12.1
+ },
+ "ABC_1.0R": {
+  "all": {
+   "trades": 1401,
+   "win_pct": 43.5,
+   "net": -8993.5,
+   "pf": 0.79,
+   "avg": -6.42,
+   "maxdd": 9236.0
+  },
+  "stress": -12033.5,
+  "y1": {
+   "trades": 715,
+   "win_pct": 42.1,
+   "net": -5251.0,
+   "pf": 0.73,
+   "avg": -7.34,
+   "maxdd": 5601.0
+  },
+  "y2": {
+   "trades": 686,
+   "win_pct": 44.9,
+   "net": -3742.5,
+   "pf": 0.84,
+   "avg": -5.46,
+   "maxdd": 4075.0
+  },
+  "long": {
+   "trades": 673,
+   "win_pct": 43.1,
+   "net": -4569.0,
+   "pf": 0.8,
+   "avg": -6.79,
+   "maxdd": 4569.0
+  },
+  "short": {
+   "trades": 728,
+   "win_pct": 43.8,
+   "net": -4424.5,
+   "pf": 0.77,
+   "avg": -6.08,
+   "maxdd": 4940.0
+  },
+  "am": {
+   "trades": 346,
+   "win_pct": 44.5,
+   "net": -2558.5,
+   "pf": 0.81,
+   "avg": -7.39,
+   "maxdd": 3729.0
+  },
+  "pm": {
+   "trades": 1055,
+   "win_pct": 43.1,
+   "net": -6435.0,
+   "pf": 0.78,
+   "avg": -6.1,
+   "maxdd": 6715.5
+  },
+  "gross_per_trade": -4.92,
+  "avg_risk_pts": 27.02
+ },
+ "ABC_1.5R": {
+  "all": {
+   "trades": 1397,
+   "win_pct": 35.9,
+   "net": -8622.0,
+   "pf": 0.82,
+   "avg": -6.17,
+   "maxdd": 8825.0
+  },
+  "stress": -12925.5,
+  "y1": {
+   "trades": 712,
+   "win_pct": 34.6,
+   "net": -4728.0,
+   "pf": 0.79,
+   "avg": -6.64,
+   "maxdd": 5480.0
+  },
+  "y2": {
+   "trades": 685,
+   "win_pct": 37.2,
+   "net": -3894.0,
+   "pf": 0.86,
+   "avg": -5.68,
+   "maxdd": 4266.5
+  },
+  "long": {
+   "trades": 674,
+   "win_pct": 35.2,
+   "net": -5505.0,
+   "pf": 0.8,
+   "avg": -8.17,
+   "maxdd": 5586.5
+  },
+  "short": {
+   "trades": 723,
+   "win_pct": 36.5,
+   "net": -3117.0,
+   "pf": 0.86,
+   "avg": -4.31,
+   "maxdd": 3993.5
+  },
+  "am": {
+   "trades": 345,
+   "win_pct": 33.9,
+   "net": -3744.0,
+   "pf": 0.77,
+   "avg": -10.85,
+   "maxdd": 5003.0
+  },
+  "pm": {
+   "trades": 1052,
+   "win_pct": 36.5,
+   "net": -4878.0,
+   "pf": 0.85,
+   "avg": -4.64,
+   "maxdd": 5167.0
+  },
+  "gross_per_trade": -4.67,
+  "avg_risk_pts": 27.05
+ },
+ "ABC_2.0R": {
+  "all": {
+   "trades": 1384,
+   "win_pct": 28.5,
+   "net": -13837.5,
+   "pf": 0.75,
+   "avg": -10.0,
+   "maxdd": 13867.0
+  },
+  "stress": -17600.5,
+  "y1": {
+   "trades": 705,
+   "win_pct": 27.8,
+   "net": -6525.5,
+   "pf": 0.74,
+   "avg": -9.26,
+   "maxdd": 7551.0
+  },
+  "y2": {
+   "trades": 679,
+   "win_pct": 29.2,
+   "net": -7312.0,
+   "pf": 0.76,
+   "avg": -10.77,
+   "maxdd": 7625.5
+  },
+  "long": {
+   "trades": 671,
+   "win_pct": 28.0,
+   "net": -8598.0,
+   "pf": 0.72,
+   "avg": -12.81,
+   "maxdd": 8665.5
+  },
+  "short": {
+   "trades": 713,
+   "win_pct": 28.9,
+   "net": -5239.5,
+   "pf": 0.79,
+   "avg": -7.35,
+   "maxdd": 6305.5
+  },
+  "am": {
+   "trades": 340,
+   "win_pct": 24.4,
+   "net": -6979.0,
+   "pf": 0.63,
+   "avg": -20.53,
+   "maxdd": 7451.5
+  },
+  "pm": {
+   "trades": 1044,
+   "win_pct": 29.8,
+   "net": -6858.5,
+   "pf": 0.81,
+   "avg": -6.57,
+   "maxdd": 6914.5
+  },
+  "gross_per_trade": -8.5,
+  "avg_risk_pts": 27.05
+ }
+}
