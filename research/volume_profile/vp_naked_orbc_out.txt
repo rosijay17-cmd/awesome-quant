@@ -1,0 +1,5 @@
+ORB C all                    n= 92 net=$   2688 Y1=$   758 Y2=$  1931 win= 47% $/tr=  29.2
+F_NAKED kept                 n= 76 net=$   2254 Y1=$   575 Y2=$  1679 win= 47% $/tr=  29.7
+F_NAKED skipped              n= 16 net=$    434 Y1=$   183 Y2=$   251 win= 44% $/tr=  27.1
+trades with any naked POC in last 10 days: 90
+Random control: real kept $2254; random median $2309, 5-95% [$1806, $2798]; random >= real 58.9%

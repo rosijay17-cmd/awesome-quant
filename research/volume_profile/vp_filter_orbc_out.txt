@@ -1,0 +1,9 @@
+ORB C (all)                        n= 92 net=$    2688 Y1=$    758 Y2=$   1931 win=  47% PF=1.88 $/tr=  29.2 maxDD=$  573
+F_POC kept                         n= 92 net=$    2688 Y1=$    758 Y2=$   1931 win=  47% PF=1.88 $/tr=  29.2 maxDD=$  573
+F_POC skipped (what it removes)    n=  0 net=$       0 Y1=$      0 Y2=$      0 win=   0% PF=0.00 $/tr=   0.0 maxDD=$    0
+F_ANY kept                         n= 92 net=$    2688 Y1=$    758 Y2=$   1931 win=  47% PF=1.88 $/tr=  29.2 maxDD=$  573
+F_ANY skipped (what it removes)    n=  0 net=$       0 Y1=$      0 Y2=$      0 win=   0% PF=0.00 $/tr=   0.0 maxDD=$    0
+F_1R kept                          n= 92 net=$    2688 Y1=$    758 Y2=$   1931 win=  47% PF=1.88 $/tr=  29.2 maxDD=$  573
+F_1R skipped (what it removes)     n=  0 net=$       0 Y1=$      0 Y2=$      0 win=   0% PF=0.00 $/tr=   0.0 maxDD=$    0
+
+Random-level control for F_POC: real kept net $2688; random median $2688, 5-95% [$2688, $2688]; share of random >= real 100.0%
