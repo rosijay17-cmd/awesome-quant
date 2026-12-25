@@ -42,3 +42,15 @@ Ideas wait here until Jay picks one as "the one thing" at a Friday review. Only 
 - Jay says it.
 - Claude writes one line here.
 - Nothing gets built until it is picked at a Friday review.
+
+## 2026-12-25 — Volume profile setups (Wysetrade video "MASTER Volume Profile", Jay's screenshots)
+Status: idea only. Pick at the Friday review. Swing-speed trades (not scalps), so costs are small next to the targets.
+Data: profile built from NT MES 1-min bars (bar volume spread across its range, 1 tick bins), prior RTH session only, POC = top bin, value area = 70%.
+Testable versions, all rules fixed before looking at results:
+1. POC bounce: first touch of yesterday's POC after 10:00; enter on a 5-min close back away from it; stop beyond the POC; target 2R.
+2. Return to value (the "80% rule"): open outside yesterday's value area, two 30-min closes back inside -> target the far edge.
+3. Breakout / acceptance: two 30-min closes outside the value area -> trade in the breakout direction (overlaps ORB C, compare).
+4. Naked POCs: untouched POCs from earlier days as targets or magnets; measure how often price returns within N days vs a random price level.
+5. Profile shape (P / b / D): classify yesterday's shape mechanically; check whether P -> up day and b -> down day beat a coin flip.
+6. Filter for ORB C: skip breakouts whose 2R target sits beyond a POC/value edge right in the way; compare ORB C with and without.
+Each needs: 2 years MES, costs $1.24 + 1 tick, a held-back period, and a random-level control.
