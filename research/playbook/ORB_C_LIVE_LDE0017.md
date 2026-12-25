@@ -14,7 +14,7 @@ Steps before it can trade:
 2. Brother: log NinjaTrader into the Lucid connection (Jay never sees the password).
 3. Claude: read-only check of the account (balance, floor, flat, no orders), then DeployStrategy OrbMesLiveV5 on
    LDE05096807890017 and confirm it is in Realtime and prints "ORDERS ENABLED (1 contract)".
-4. First possible trade: Fri 2026-12-26 10:00-11:55 ET.
+4. First possible trade: Mon 2026-12-28 10:00-11:55 ET (Dec 26 is a Saturday).
 
 Rules that still apply: Rule 1 (strategy down = hands off, call Claude), Rule 3 (Claude places no manual trades).
 CrossTrade webhook kill switch: turn ON (TradingView webhooks are not used by this strategy; the ES1! test ticket
