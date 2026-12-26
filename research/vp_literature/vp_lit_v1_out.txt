@@ -1,0 +1,36 @@
+regimes {'DOWN': 175, 'UP': 195, 'BALANCED': 127}
+== S1_fade  exits {'target': 3, 'stop': 15}  long/short 12/6
+  base   ALL  18 tr  win  16.7%  net   -419.82  PF  0.19  maxDD   429.83  $/tr  -23.32
+  base   Y1   10 tr  win  30.0%  net   -129.90  PF  0.43  maxDD   197.42  $/tr  -12.99
+  base   Y2    8 tr  win   0.0%  net   -289.92  PF  0.00  maxDD   289.92  $/tr  -36.24
+  stress ALL  18 tr  win  16.7%  net   -464.82  PF  0.16  maxDD   472.33  $/tr  -25.82
+  stress Y1   10 tr  win  30.0%  net   -154.90  PF  0.36  maxDD   217.42  $/tr  -15.49
+  stress Y2    8 tr  win   0.0%  net   -309.92  PF  0.00  maxDD   309.92  $/tr  -38.74
+== S2_80pct  exits {'time': 12, 'stop': 17, 'target': 11}  long/short 16/24
+  base   ALL  40 tr  win  37.5%  net    304.15  PF  1.16  maxDD   641.14  $/tr    7.60
+  base   Y1   23 tr  win  30.4%  net   -277.27  PF  0.75  maxDD   641.14  $/tr  -12.06
+  base   Y2   17 tr  win  47.1%  net    581.42  PF  1.74  maxDD   239.98  $/tr   34.20
+  stress ALL  40 tr  win  37.5%  net    204.15  PF  1.10  maxDD   671.11  $/tr    5.10
+  stress Y1   23 tr  win  30.4%  net   -334.77  PF  0.71  maxDD   671.11  $/tr  -14.56
+  stress Y2   17 tr  win  47.1%  net    538.92  PF  1.67  maxDD   244.98  $/tr   31.70
+== S3_accept  exits {'time': 94, 'stop': 90}  long/short 107/77
+  base   ALL 184 tr  win  40.2%  net   -565.66  PF  0.95  maxDD  3428.13  $/tr   -3.07
+  base   Y1   91 tr  win  31.9%  net  -2606.59  PF  0.58  maxDD  3428.13  $/tr  -28.64
+  base   Y2   93 tr  win  48.4%  net   2040.93  PF  1.47  maxDD   833.74  $/tr   21.95
+  stress ALL 184 tr  win  39.7%  net  -1025.66  PF  0.91  maxDD  3583.13  $/tr   -5.57
+  stress Y1   91 tr  win  30.8%  net  -2834.09  PF  0.55  maxDD  3583.13  $/tr  -31.14
+  stress Y2   93 tr  win  48.4%  net   1808.43  PF  1.40  maxDD   836.24  $/tr   19.45
+== COMBINED  exits {'time': 100, 'stop': 115, 'target': 10}  long/short 125/100
+  base   ALL 225 tr  win  37.3%  net  -1160.25  PF  0.91  maxDD  4086.46  $/tr   -5.16
+  base   Y1  113 tr  win  30.1%  net  -3240.12  PF  0.54  maxDD  4086.46  $/tr  -28.67
+  base   Y2  112 tr  win  44.6%  net   2079.87  PF  1.39  maxDD   890.81  $/tr   18.57
+  stress ALL 225 tr  win  36.9%  net  -1722.75  PF  0.87  maxDD  4346.46  $/tr   -7.66
+  stress Y1  113 tr  win  29.2%  net  -3522.62  PF  0.52  maxDD  4346.46  $/tr  -31.17
+  stress Y2  112 tr  win  44.6%  net   1799.87  PF  1.33  maxDD  1000.81  $/tr   16.07
+== ORB_C_ref  exits {'time': 37, 'be': 13, 'stop': 27, 'target': 15}  long/short 62/30
+  base   ALL  92 tr  win  46.7%  net   2688.42  PF  1.88  maxDD   572.95  $/tr   29.22
+  base   Y1   39 tr  win  51.3%  net    757.89  PF  1.75  maxDD   220.60  $/tr   19.43
+  base   Y2   53 tr  win  43.4%  net   1930.53  PF  1.94  maxDD   546.80  $/tr   36.43
+  stress ALL  92 tr  win  45.7%  net   2458.42  PF  1.77  maxDD   615.45  $/tr   26.72
+  stress Y1   39 tr  win  48.7%  net    660.39  PF  1.62  maxDD   228.10  $/tr   16.93
+  stress Y2   53 tr  win  43.4%  net   1798.03  PF  1.85  maxDD   564.30  $/tr   33.93
