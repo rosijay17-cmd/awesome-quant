@@ -1,2 +1,3 @@
 date,status,reason,signal_et,er,unit,entry_et,entry,stop,target,exit_et,exit,why,hold,risk,gross,net,stress_net,stress_why
 2026-12-28,VIRTUAL_TRADE,first_cross_ER_below_0.30,09:59,0.2037,88.9092,09:59,28037.0,28007.25,28125.75,10:01,28007.0,stop,2,59.5,-60.0,-61.5,-63.5,stop
+2026-12-29,VIRTUAL_TRADE,first_cross_ER_below_0.30,10:19,0.0336,75.1946,10:19,28187.0,28161.75,28262.0,10:21,28161.5,stop,2,50.5,-51.0,-52.5,-54.5,stop
