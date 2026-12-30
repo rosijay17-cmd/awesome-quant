@@ -54,3 +54,9 @@ Testable versions, all rules fixed before looking at results:
 5. Profile shape (P / b / D): classify yesterday's shape mechanically; check whether P -> up day and b -> down day beat a coin flip.
 6. Filter for ORB C: skip breakouts whose 2R target sits beyond a POC/value edge right in the way; compare ORB C with and without.
 Each needs: 2 years MES, costs $1.24 + 1 tick, a held-back period, and a random-level control.
+
+## 2026-12-30 — Run ORB V5 on more Lucid accounts (Jay)
+Status: idea only. Pick at the Friday review. Nothing deployed.
+- Jay asked to trade Lucid LDE05096807890018-0023 (all except 0024). Claude places no manual trades (Rule 3), so the only way is V5 itself.
+- Before scaling: V5 needs some live trades on 0017 first (number to agree Friday); check Lucid's rules on running one strategy across many accounts; combined worst day = $250 x accounts.
+- Separate question for Friday: keep LDE...0017 V5-only (Jay's manual +$189 on 12-29 put it over the 40% consistency rule).
