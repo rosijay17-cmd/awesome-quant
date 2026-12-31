@@ -66,3 +66,4 @@ Status: idea only. Pick at the Friday review. Nothing deployed.
   - Funded: payout every 5 days; consistency 40%; max DD $2,000 EOD; daily loss limit $1,000; split 90/10; reset $499.
   - V5's own stops (-$250/day, $1,000 total) sit inside these, so no parameter change is needed.
 - 12-30 ~23:00 ET: V5 stopped on LDE...0017 at Jay's request (dep_a1c8e3df61d3 removed; 0 strategies on any account). Waiting on: TOF connection in NinjaTrader (brother), and how many TOF accounts.
+- TOF eval has a 30-day limit (Jay, 12-30). At 1 MES, V5 cannot reach $3,000 in ~21 trading days. Friday question: run it as a cheap forward test, or size up (needs a pass/fail simulation from the 2-year backtest first). The deadline must not push size.
