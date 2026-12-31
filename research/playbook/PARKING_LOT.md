@@ -60,3 +60,4 @@ Status: idea only. Pick at the Friday review. Nothing deployed.
 - Jay asked to trade Lucid LDE05096807890018-0023 (all except 0024). Claude places no manual trades (Rule 3), so the only way is V5 itself.
 - Before scaling: V5 needs some live trades on 0017 first (number to agree Friday); check Lucid's rules on running one strategy across many accounts; combined worst day = $250 x accounts.
 - Separate question for Friday: keep LDE...0017 V5-only (Jay's manual +$189 on 12-29 put it over the 40% consistency rule).
+- UPDATE 2026-12-30 ~22:56 ET: Jay: "From now on, the accounts on screenshot are the only ones to trade" = Tradovate TOF451496, TOF451497, TOF451498, TOF451499 (Tradovate demo environment = prop accounts; linked to CrossTrade 12-31 03:47Z; not yet in NinjaTrader). The Lucid 0018-0023 idea above is replaced. Open: does V5 move off LDE...0017? Needs Jay's calm yes; nothing changed.
