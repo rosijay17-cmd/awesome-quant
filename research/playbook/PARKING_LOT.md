@@ -61,3 +61,8 @@ Status: idea only. Pick at the Friday review. Nothing deployed.
 - Before scaling: V5 needs some live trades on 0017 first (number to agree Friday); check Lucid's rules on running one strategy across many accounts; combined worst day = $250 x accounts.
 - Separate question for Friday: keep LDE...0017 V5-only (Jay's manual +$189 on 12-29 put it over the 40% consistency rule).
 - UPDATE 2026-12-30 ~22:56 ET: Jay: "From now on, the accounts on screenshot are the only ones to trade" = Tradovate TOF451496, TOF451497, TOF451498, TOF451499 (Tradovate demo environment = prop accounts; linked to CrossTrade 12-31 03:47Z; not yet in NinjaTrader). The Lucid 0018-0023 idea above is replaced. Open: does V5 move off LDE...0017? Needs Jay's calm yes; nothing changed.
+- TOF rules (Top One Futures $50k Elite Access, Jay's screenshots 12-30):
+  - Eval: target $3,000; min 1 day; max DD $2,000 EOD; no daily loss limit; no consistency; reset $35; activation $189; max 3 minis / 30 micros; max 20 accounts.
+  - Funded: payout every 5 days; consistency 40%; max DD $2,000 EOD; daily loss limit $1,000; split 90/10; reset $499.
+  - V5's own stops (-$250/day, $1,000 total) sit inside these, so no parameter change is needed.
+- 12-30 ~23:00 ET: V5 stopped on LDE...0017 at Jay's request (dep_a1c8e3df61d3 removed; 0 strategies on any account). Waiting on: TOF connection in NinjaTrader (brother), and how many TOF accounts.
